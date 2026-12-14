@@ -3,7 +3,7 @@
   "short_name": "꿈땅",
   "description": "꿈땅 선생님용 출석부, 기도제목, 공지",
   "lang": "ko",
-  "start_url": "./#/att",
+  "start_url": "./#/home",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FBF8F1",

@@ -64,7 +64,7 @@ main{padding:4px 18px calc(96px + var(--safe-b))}
 
 /* 탭 */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,254,250,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:11.5px;font-weight:600;color:var(--muted)}
 .tab svg{width:23px;height:23px}
 .tab[aria-current="page"]{color:var(--green-ink)}
@@ -105,6 +105,7 @@ h2{font-size:17px;letter-spacing:-.02em;margin:0;font-weight:700}
 .sunday-mid{text-align:center}
 .sunday-date{font-size:30px;font-weight:800;letter-spacing:-.045em;line-height:1.1;font-variant-numeric:tabular-nums}
 .sunday-date small{font-size:15px;font-weight:700;color:var(--ink-2);margin-left:6px;letter-spacing:-.02em}
+.sunday-year{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:1px}
 .sunday-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
 .sunday-sub button{color:var(--green-ink);font-weight:700}
 
@@ -146,6 +147,8 @@ table.att{border-collapse:separate;border-spacing:0;font-size:13px}
 table.att th,table.att td{padding:0;text-align:center}
 table.att thead th{font-weight:600;color:var(--muted);height:34px;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
 table.att thead th.now{color:var(--green-ink);font-weight:800}
+table.att thead th.future{color:#BDB3A2}
+table.att thead th .yr{display:block;font-size:10px;line-height:1;color:var(--muted);font-weight:700}
 table.att .who{position:sticky;left:-18px;background:var(--bg);text-align:left;padding:0 12px 0 0;min-width:92px;z-index:1}
 table.att .who b{display:block;font-size:15px;font-weight:600}
 table.att .who small{color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
@@ -238,8 +241,48 @@ table.att tbody tr td{border-top:1px solid var(--line)}
 .member.off .ttl{color:var(--muted)}
 .login .seg{margin-bottom:18px}
 .guide{font-size:14px;color:var(--ink-2);line-height:1.7;margin:0;padding-left:18px}
-.guide li{margin-bottom:6px}
+.guide li{margin-bottom:8px}
+.guide b{color:var(--ink)}
+.guides details{border-bottom:1px solid var(--line)}
+.guides details:first-child{border-top:1px solid var(--line)}
+.guides summary{padding:14px 2px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.guides summary::-webkit-details-marker{display:none}
+.guides summary::after{content:'+';color:var(--muted);font-weight:600}
+.guides details[open] summary::after{content:'–'}
+.guides .guide{padding-bottom:10px}
+.demo-note b{color:var(--ink)}
 .sect{margin:26px 0 10px;font-size:13px;font-weight:700;color:var(--muted)}
+.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:9vh 0 28px}
+.sp-stage{width:132px;height:132px;margin-bottom:6px}
+.sp{width:100%;height:100%;overflow:visible}
+.sp-soil{fill:#E7DCC4}
+.sp-stem{stroke:var(--green);stroke-width:4.5;stroke-linecap:round;fill:none}
+.sp-leaf{fill:var(--green)}
+.sp-leaf.r{fill:#4C8A5E}
+.home-church{font:600 12px/1 var(--serif);letter-spacing:.24em;color:var(--muted);margin:0 0 10px}
+.home-title{font-size:52px;font-weight:800;letter-spacing:-.06em;line-height:1;margin:0 0 22px}
+.home-hi{font-size:16px;font-weight:600;margin:0 0 4px}
+.home-week{font-size:13.5px;color:var(--muted);margin:0}
+.install-card{display:flex;align-items:center;gap:12px;padding:15px 16px;border-radius:var(--r-l);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);margin-top:8px}
+.install-card div{flex:1}
+.install-card b{display:block;font-size:15px}
+.install-card span{font-size:13px;color:var(--muted)}
+.install-card .chev{color:var(--line-2)}
+.install-card .chev svg{width:18px;height:18px;display:block}
+/* 새싹 애니메이션: 땅에서 뽕 하고 올라와 줄기가 자라고 잎이 펼쳐짐 (홈에 들어올 때 한 번) */
+.home.play .sp-soil{animation:soil .5s ease-out both}
+.home.play .sp-plant{transform-box:view-box;transform-origin:60px 100px;animation:pop .55s .25s cubic-bezier(.3,1.6,.55,1) both}
+.home.play .sp-stem{stroke-dasharray:44;animation:grow .55s .35s ease-out both}
+.home.play .sp-leaf{transform-box:view-box;animation:leaf .6s cubic-bezier(.3,1.7,.5,1) both}
+.home.play .sp-leaf.l{transform-origin:59px 66px;animation-delay:.75s}
+.home.play .sp-leaf.r{transform-origin:61px 59px;animation-delay:.9s}
+.home.play .sp-plant{animation:pop .55s .25s cubic-bezier(.3,1.6,.55,1) both, sway 1.6s 1.5s ease-in-out}
+@keyframes soil{from{transform:scaleX(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:translateY(26px) scale(.3);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
+@keyframes grow{from{stroke-dashoffset:44}to{stroke-dashoffset:0}}
+@keyframes leaf{from{transform:scale(0) rotate(-25deg)}to{transform:none}}
+@keyframes sway{0%,100%{transform:rotate(0)}35%{transform:rotate(-4deg)}70%{transform:rotate(2.5deg)}}
+.sp-soil{transform-box:fill-box;transform-origin:center}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:600px){main{padding-left:24px;padding-right:24px}.names{grid-template-columns:repeat(4,1fr)}}
@@ -255,7 +298,8 @@ table.att tbody tr td{border-top:1px solid var(--line)}
 /* ───────── 기본 ───────── */
 const CFG = window.KK_CONFIG || {};
 const LIVE = !!(CFG.supabaseUrl && CFG.supabaseKey);
-const WEEKS = 12;                      // 기록 표에 보여줄 주일 수
+const ATT_START = '2026-12-06';        // 출석부 첫 주일
+const ATT_END_MIN = '2027-12-26';      // 출석부 마지막 주일 (2027년 마지막 주일). 시간이 지나면 자동으로 늘어남
 const $app = document.getElementById('app');
 
 const ls = {
@@ -268,8 +312,10 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`
 const parseYmd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const addDays = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
 const currentSunday = () => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - d.getDay()); return d; };
-const sundays = (n) => { const out = []; let d = currentSunday(); for (let i=0;i<n;i++){ out.push(ymd(d)); d = addDays(d,-7); } return out; };
+const attEnd = () => { const far = ymd(addDays(currentSunday(), 364)); return far > ATT_END_MIN ? far : ATT_END_MIN; };
+const allSundays = () => { const out = []; for (let d = parseYmd(ATT_START), e = parseYmd(attEnd()); d <= e; d = addDays(d, 7)) out.push(ymd(d)); return out; };
 const korDate = s => { const d = parseYmd(s); return `${d.getMonth()+1}월 ${d.getDate()}일`; };
+const yearOf = s => +s.slice(0, 4);
 const shortDate = s => { const d = parseYmd(s); return `${d.getMonth()+1}/${d.getDate()}`; };
 function when(iso){
   const d = new Date(iso), now = new Date();
@@ -286,7 +332,8 @@ const I = {
   back:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   next:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   refresh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5A8 8 0 1 0 17.7 17" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20.5 5v6.5H14" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="9" cy="17" r="2.2" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+  tabHome:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7.5"/><path d="M11.9 13.6C11.5 9.9 9.2 7.7 5 7.8c.1 3.9 2.6 6 6.9 5.8z"/><path d="M12.1 12.5c.1-3.8 2.6-6 6.9-6-.1 3.8-2.6 6-6.9 6z"/><path d="M6.5 20.5h11"/></svg>',
   tabAtt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M3.5 9.5h17M8 2.8v3.4M16 2.8v3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.5 14.5l2.4 2.4 4.6-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   tabPr:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>',
   tabNt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4a1 1 0 0 0 1 1h2.5l6.5 4V5L7.5 9H5a1 1 0 0 0-1 1z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M17.5 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>',
@@ -395,7 +442,7 @@ function makeDemoApi(){
   const db = {profiles:T.map(([id,username,name],i) => ({id, username, name, is_admin:false, active:true, created_at:ago(500-i*10)})),
               classes:D.classes.map(x=>({...x})), students:D.students.map(x=>({...x})), attendance:[], prayers:[], notices:[], comments:[]};
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  sundays(WEEKS).slice(1).forEach(date => db.students.forEach(s => { const x = rnd(); if (x < .78) db.attendance.push({student_id:s.id, date, status:'present'}); else if (x < .9) db.attendance.push({student_id:s.id, date, status:'absent'}); }));
+  allSundays().filter(d => d < ymd(currentSunday())).forEach(date => db.students.forEach(s => { const x = rnd(); if (x < .78) db.attendance.push({student_id:s.id, date, status:'present'}); else if (x < .9) db.attendance.push({student_id:s.id, date, status:'absent'}); }));
   const by = (i) => ({author_id:T[i][0], author:T[i][2]});
   if (db.students.length) {
     const s = db.students;
@@ -458,12 +505,11 @@ const commentsOf = (type, id) => S.comments.filter(c => c.target_type === type &
 async function loadAll(){
   S.loading = true; paintTop();
   try {
-    const from = sundays(WEEKS).at(-1);
-    const d = await api.loadAll(from);
+    const d = await api.loadAll(ATT_START);
     S.profiles = d.profiles; S.me = d.profiles.find(p => p.id === api.uid()) || null;
     if (!S.me) throw new Error('계정 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
     S.classes = d.classes; S.students = d.students; S.prayers = d.prayers; S.notices = d.notices; S.comments = d.comments;
-    S.att = new Map(); S.attLoaded = new Set(sundays(WEEKS));
+    S.att = new Map(); S.attLoaded = new Set(allSundays());
     d.attendance.forEach(a => S.att.set(akey(a.student_id, a.date), a.status));
     if (!S.attLoaded.has(UI.date)) await loadDate(UI.date);
     S.ready = true; S.error = '';
@@ -478,11 +524,11 @@ async function loadDate(date){
 }
 async function refreshAttendance(){
   try {
-    const list = sundays(WEEKS); const from = list.at(-1), to = list[0];
+    // 화면에 보이는 주일 앞뒤 몇 주만 30초마다 새로 받아옴
+    const c = UI.date, from = ymd(addDays(parseYmd(c), -28)), to = ymd(addDays(parseYmd(c), 28));
     const rows = await api.loadAttendance(from, to);
     for (const k of [...S.att.keys()]) { const dt = k.split('|')[1]; if (dt >= from && dt <= to && !S.pending.has(k)) S.att.delete(k); }
     rows.forEach(a => { const k = akey(a.student_id, a.date); if (!S.pending.has(k)) S.att.set(k, a.status); });
-    if (UI.date < from) await loadDate(UI.date);
     safeRender();
   } catch {}
 }
@@ -490,8 +536,8 @@ function onSignedOut(){ S.ready = false; S.me = null; render(); }
 
 /* ───────── 화면 그리기 ───────── */
 function route(){
-  const p = (location.hash.replace(/^#\/?/, '') || 'att').split('/');
-  return {tab: ['att','pr','nt','settings'].includes(p[0]) ? p[0] : 'att', p};
+  const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
+  return {tab: ['home','att','pr','nt','settings'].includes(p[0]) ? p[0] : 'home', p};
 }
 function safeRender(){
   const a = document.activeElement;
@@ -513,15 +559,17 @@ function render(){
   }
   const r = route(); const key = location.hash;
   let body = '';
-  if (r.tab === 'att') body = r.p[1] === 'class' ? viewAttClass(+r.p[2]) : viewAtt();
+  const entering = key !== UI.lastRoute;
+  if (r.tab === 'home') body = viewHome(entering);
+  else if (r.tab === 'att') body = r.p[1] === 'class' ? viewAttClass(+r.p[2]) : viewAtt();
   else if (r.tab === 'pr') body = r.p[1] === 'class' ? viewPrClass(+r.p[2]) : r.p[1] === 'kid' ? viewPrKid(+r.p[2]) : viewPr();
   else if (r.tab === 'nt') body = r.p[1] === 'new' ? viewNtEdit(null) : r.p[2] === 'edit' ? viewNtEdit(+r.p[1]) : r.p[1] ? viewNtDetail(+r.p[1]) : viewNt();
-  else body = r.p[1] === 'members' ? viewMembers() : viewSettings();
+  else body = r.p[1] === 'members' ? viewMembers() : r.p[1] === 'install' ? viewInstall() : viewSettings();
 
   const scrollY = window.scrollY;
   $app.innerHTML = `
     <header class="top" id="top">
-      <a class="mark" href="#/att" aria-label="처음으로"><small>GRACE CHURCH</small><b>꿈땅</b></a>
+      ${r.tab === 'home' ? '<span></span>' : '<a class="mark" href="#/home" aria-label="홈으로"><small>GRACE CHURCH</small><b>꿈땅</b></a>'}
       <div class="top-actions">
         <button class="icon-btn ${S.loading?'spin':''}" data-a="refresh" aria-label="새로고침">${I.refresh}</button>
         <a class="icon-btn" href="#/settings" aria-label="설정">${I.gear}</a>
@@ -529,11 +577,15 @@ function render(){
     </header>
     <main>${LIVE ? '' : `<p class="demo-note">미리보기 모드예요. 서버(config.js)를 연결하기 전까지는 새로고침하면 입력한 내용이 사라져요.</p>`}${body}</main>
     <nav class="tabs" aria-label="메뉴"><div class="tabs-in">
-      ${tabLink('att','출석',I.tabAtt,r.tab)}${tabLink('pr','기도제목',I.tabPr,r.tab)}${tabLink('nt','공지',I.tabNt,r.tab)}
+      ${tabLink('home','홈',I.tabHome,r.tab)}${tabLink('att','출석',I.tabAtt,r.tab)}${tabLink('pr','기도제목',I.tabPr,r.tab)}${tabLink('nt','공지',I.tabNt,r.tab)}
     </div></nav>`;
   // 입력 중이던 글 복원
   $app.querySelectorAll('[data-draft]').forEach(el => { const v = UI.drafts[el.dataset.draft]; if (v != null && !el.value) el.value = v; });
-  if (key !== UI.lastRoute) { window.scrollTo(0, 0); UI.lastRoute = key; } else window.scrollTo(0, scrollY);
+  if (entering) {
+    window.scrollTo(0, 0); UI.lastRoute = key;
+    const g = document.getElementById('grid-wrap'), now = document.getElementById('col-now');   // 기록 표는 이번 주가 보이게
+    if (g && now) g.scrollLeft = Math.max(0, now.offsetLeft - 130);
+  } else window.scrollTo(0, scrollY);
   paintTop();
 }
 const tabLink = (id, label, icon, cur) => `<a class="tab" href="#/${id}" ${cur===id?'aria-current="page"':''}>${icon}<span>${label}</span></a>`;
@@ -565,6 +617,29 @@ function renderLogin(){
   </form>`;
 }
 
+/* 홈 */
+const SPROUT_BIG = `<svg class="sp" viewBox="0 0 120 120" aria-hidden="true">
+  <ellipse class="sp-soil" cx="60" cy="101" rx="30" ry="5"/>
+  <g class="sp-plant">
+    <path class="sp-stem" d="M60 100 V58" />
+    <path class="sp-leaf l" d="M59 66 C57 46 45 35 22 36 C23 57 36 67 59 66 Z"/>
+    <path class="sp-leaf r" d="M61 59 C62 40 75 29 98 29 C97 49 84 59 61 59 Z"/>
+  </g>
+</svg>`;
+function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+function viewHome(play){
+  const cur = ymd(currentSunday()), t = tallyFor(S.classes, cur);
+  return `<section class="home ${play ? 'play' : ''}">
+    <div class="sp-stage">${SPROUT_BIG}</div>
+    <p class="home-church">GRACE CHURCH</p>
+    <h1 class="home-title">꿈땅</h1>
+    <p class="home-hi">${esc(myName())} 선생님, 반가워요.</p>
+    <p class="home-week">이번 주일 ${korDate(cur)}, 출석 ${t.p}명</p>
+  </section>
+  ${isStandalone() ? '' : `<a class="install-card" href="#/settings/install">
+    <div><b>휴대폰에 앱으로 설치하기</b><span>홈 화면에 아이콘을 만들면 앱처럼 바로 열려요.</span></div><span class="chev">${I.next}</span></a>`}`;
+}
+
 /* 출석 */
 function tallyFor(classes, date){
   let p = 0, a = 0, n = 0;
@@ -581,12 +656,12 @@ function viewAtt(){
   const w = x => t.n ? (x / t.n * 100).toFixed(1) : 0;
   return `
   <section class="sunday" aria-label="주일 선택">
-    <button class="nav" data-a="week" data-v="-7" aria-label="지난 주일">${I.back}</button>
+    <button class="nav" data-a="week" data-v="-7" ${date <= ATT_START ? 'disabled' : ''} aria-label="지난 주일">${I.back}</button>
     <div class="sunday-mid">
-      <div class="sunday-date">${korDate(date)}<small>주일</small></div>
-      <div class="sunday-sub">${isCur ? '이번 주일' : `${weeksAgo}주 전 · <button data-a="week-now">이번 주일로</button>`}</div>
+      ${yearOf(date) !== new Date().getFullYear() ? `<div class="sunday-year">${yearOf(date)}년</div>` : ''}<div class="sunday-date">${korDate(date)}<small>주일</small></div>
+      <div class="sunday-sub">${isCur ? '이번 주일' : `${weeksAgo > 0 ? weeksAgo + '주 전' : -weeksAgo + '주 뒤'} · <button data-a="week-now">이번 주일로</button>`}</div>
     </div>
-    <button class="nav" data-a="week" data-v="7" ${isCur?'disabled':''} aria-label="다음 주일">${I.next}</button>
+    <button class="nav" data-a="week" data-v="7" ${date >= attEnd() ? 'disabled' : ''} aria-label="다음 주일">${I.next}</button>
   </section>
   <div class="seg" role="group" aria-label="부서">${segs}</div>
   <div class="tally"><span class="p">출석 <b>${t.p}</b></span><span class="a">결석 <b>${t.a}</b></span><span>미체크 <b>${t.u}</b></span></div>
@@ -616,11 +691,12 @@ function kidTile(s, date){
 }
 function viewAttClass(cid){
   const c = S.classes.find(x => x.id === cid); if (!c) return backBtn('#/att','출석') + '<p class="empty">반을 찾을 수 없어요.</p>';
-  const kids = studentsOf(cid), weeks = sundays(WEEKS), cur = weeks[0];
+  const weeks = allSundays(), cur = ymd(currentSunday()), past = weeks.filter(d => d <= cur);
+  const kids = studentsOf(cid);
   const hidden = S.students.filter(s => s.class_id === cid && s.active === false);
   const rows = kids.map(s => {
-    const cnt = weeks.filter(d => S.att.get(akey(s.id, d)) === 'present').length;
-    return `<tr><th class="who" scope="row"><b>${esc(s.name)}</b><small>${cnt}/${WEEKS}주 출석</small></th>${weeks.map(d => {
+    const cnt = past.filter(d => S.att.get(akey(s.id, d)) === 'present').length;
+    return `<tr><th class="who" scope="row"><b>${esc(s.name)}</b><small>${cnt}/${past.length}주 출석</small></th>${weeks.map(d => {
       const v = S.att.get(akey(s.id, d)) || '';
       return `<td><button class="cell ${v}" data-a="tick" data-s="${s.id}" data-d="${d}" aria-label="${esc(s.name)} ${korDate(d)} ${v==='present'?'출석':v==='absent'?'결석':'미체크'}"><i>${v==='present'?I.check:v==='absent'?'결':''}</i></button></td>`; }).join('')}</tr>`;
   }).join('');
@@ -628,9 +704,9 @@ function viewAttClass(cid){
   <span class="dept-dot ${deptCls(c.dept)}">${esc(c.dept)}</span>
   <h1>${esc(c.name)}</h1>${teachersLine(c)}
   <div class="legend"><span><i style="background:var(--green)"></i>출석</span><span><i style="background:var(--absent-soft);box-shadow:inset 0 0 0 1px #D9D1EA"></i>결석</span><span><i style="background:var(--paper);box-shadow:inset 0 0 0 1px var(--line-2)"></i>미체크</span></div>
-  <div class="grid-wrap"><table class="att">
-    <thead><tr><th class="who"></th>${weeks.map(d => `<th class="${d===cur?'now':''}">${shortDate(d)}</th>`).join('')}</tr></thead>
-    <tbody>${rows || `<tr><td class="empty" colspan="${WEEKS+1}">아이가 없어요.</td></tr>`}</tbody>
+  <p class="sub" style="margin:2px 0 6px">옆으로 밀면 지난 주일과 다음 주일을 볼 수 있어요.</p><div class="grid-wrap" id="grid-wrap"><table class="att">
+    <thead><tr><th class="who"></th>${weeks.map((d, i) => `<th class="${d===cur?'now':''} ${d > cur ? 'future' : ''}" ${d===cur?'id="col-now"':''}>${i === 0 || d.endsWith('-01-03') || (d.slice(5,7) === '01' && +d.slice(8) <= 7) ? `<span class="yr">${yearOf(d)}</span>` : ''}${shortDate(d)}</th>`).join('')}</tr></thead>
+    <tbody>${rows || `<tr><td class="empty" colspan="${weeks.length+1}">아이가 없어요.</td></tr>`}</tbody>
   </table></div>
   <section class="manage">
     <h2>아이 관리</h2>
@@ -738,9 +814,8 @@ function viewNtEdit(id){
 
 /* 설정 */
 function viewSettings(){
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), wx = /micromessenger/i.test(navigator.userAgent);
   const me = S.me, active = S.profiles.filter(p => p.active).length;
-  return `${backBtn('#/att','출석')}<div class="settings">
+  return `${backBtn('#/home','홈')}<div class="settings">
   <h1 style="margin-bottom:12px">설정</h1>
   <div class="list">
     <div class="row"><div class="main"><div class="ttl">${esc(me.name)}${me.is_admin ? '<span class="tag">관리자</span>' : ''}</div><div class="meta">아이디 ${esc(me.username)}</div></div>
@@ -748,16 +823,68 @@ function viewSettings(){
     <a class="row" href="#/settings/members"><div class="main"><div class="ttl">${me.is_admin ? '선생님 관리' : '선생님 목록'}</div><div class="meta">가입한 선생님 ${active}명</div></div><span class="chev">${I.next}</span></a>
   </div>
   <p class="sect">휴대폰에 앱처럼 설치하기</p>
-  ${installPrompt ? `<button class="btn wide" data-a="install" style="margin-bottom:12px">홈 화면에 설치</button>` : ''}
-  ${wx ? `<p class="demo-note">지금 위챗 안에서 열려 있어요. 오른쪽 위 ··· 를 누르고 브라우저로 열기를 먼저 눌러 주세요.</p>` : ''}
-  <ol class="guide">
-    ${ios ? `<li>Safari로 이 주소를 열어요.</li><li>아래쪽 공유 버튼을 눌러요.</li><li>홈 화면에 추가를 누르면 끝이에요.</li>`
-          : `<li>Chrome(또는 삼성 인터넷)으로 이 주소를 열어요.</li><li>오른쪽 위 ⋮ 메뉴를 눌러요.</li><li>홈 화면에 추가 또는 앱 설치를 누르면 끝이에요.</li>`}
-  </ol>
+  <div class="list"><a class="row" href="#/settings/install"><div class="main"><div class="ttl">설치 방법 보기</div><div class="meta">아이폰, 삼성, 화웨이, 샤오미 등 기종별 안내</div></div><span class="chev">${I.next}</span></a></div>
   <p class="sect">정보</p>
   <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.1${LIVE ? '' : ' (미리보기)'}</p>
   </div>`;
 }
+/* 기종별 설치 안내 */
+const GUIDES = [
+  {id:'ios', name:'아이폰, 아이패드', steps:[
+    '<b>Safari</b>로 앱 주소를 열어요. (카카오톡·위챗 안에서 열렸다면 먼저 Safari로 열기)',
+    '화면 아래 가운데 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 눌러요. 안 보이면 화면을 살짝 위로 올려 보세요.',
+    '목록을 아래로 내려 <b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 눌러요.',
+    '홈 화면에 생긴 <b>꿈땅</b> 아이콘으로 들어가요. (iOS 16.4 이상은 Chrome에서도 공유 버튼으로 같은 방법이 돼요)']},
+  {id:'samsung', name:'삼성 갤럭시 (삼성 인터넷)', steps:[
+    '<b>삼성 인터넷</b>으로 앱 주소를 열어요.',
+    '오른쪽 아래 <b>≡ 메뉴</b>를 눌러요.',
+    '<b>현재 페이지 추가</b> → <b>홈 화면</b>을 누르면 끝이에요.',
+    'Chrome을 쓰신다면 아래 "안드로이드 (Chrome)" 방법을 따라 주세요.']},
+  {id:'chrome', name:'안드로이드 (Chrome)', steps:[
+    '<b>Chrome</b>으로 앱 주소를 열어요.',
+    '화면 아래에 <b>앱 설치</b> 안내가 뜨면 바로 누르면 돼요.',
+    '안 뜨면 오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b> → <b>설치</b>를 눌러요.']},
+  {id:'huawei', name:'화웨이, 아너 (화웨이 브라우저)', steps:[
+    '기본 <b>브라우저</b>(华为浏览器)로 앱 주소를 열어요.',
+    '아래쪽 <b>≡ 메뉴</b>를 눌러요.',
+    '<b>바로가기 추가</b> 또는 <b>添加到桌面</b>(바탕화면에 추가)을 눌러요.',
+    '아이콘이 안 생기면 휴대폰 <b>설정 → 앱 → 브라우저 → 권한</b>에서 <b>바탕화면 바로가기 만들기</b>(创建桌面快捷方式)를 허용하고 다시 해 보세요.']},
+  {id:'xiaomi', name:'샤오미, 레드미 (Mi 브라우저)', steps:[
+    '기본 <b>브라우저</b>(小米浏览器)로 앱 주소를 열어요.',
+    '오른쪽 아래 <b>≡ 메뉴</b>(또는 내 정보)를 눌러요.',
+    '<b>바탕화면에 추가</b>(添加到桌面)를 눌러요.',
+    '아이콘이 안 생기면 <b>설정 → 앱 → 브라우저 → 기타 권한</b>에서 <b>바탕화면 바로가기</b>(桌面快捷方式)를 허용해 주세요.']},
+  {id:'oppo', name:'오포, 비보, 원플러스, 리얼미', steps:[
+    '기본 <b>브라우저</b>로 앱 주소를 열어요.',
+    '아래쪽 <b>≡ 메뉴</b>를 눌러요.',
+    '<b>바탕화면에 추가</b>(添加到桌面 또는 添加到主屏幕)를 눌러요.',
+    '아이콘이 안 생기면 휴대폰 설정에서 브라우저의 <b>바탕화면 바로가기</b> 권한을 허용해 주세요. Chrome이 깔려 있다면 Chrome 방법이 가장 확실해요.']},
+];
+function detectDevice(){
+  const u = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(u) || (/macintosh/i.test(u) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/samsungbrowser/i.test(u)) return 'samsung';
+  if (/huawei|honor|harmony/i.test(u)) return 'huawei';
+  if (/miuibrowser|xiaomi|redmi|\bmi \d/i.test(u)) return 'xiaomi';
+  if (/oppo|heytap|vivo|oneplus|realme|coloros/i.test(u)) return 'oppo';
+  if (/android/i.test(u)) return 'chrome';
+  return '';
+}
+function viewInstall(){
+  const dev = detectDevice(), wx = /micromessenger/i.test(navigator.userAgent), kakao = /kakaotalk/i.test(navigator.userAgent);
+  const block = g => `<ol class="guide">${g.steps.map(x => `<li>${x}</li>`).join('')}</ol>`;
+  const mine = GUIDES.find(g => g.id === dev);
+  return `${backBtn('#/settings','설정')}<h1>앱으로 설치하기</h1>
+  <p class="sub" style="margin-bottom:16px">앱스토어 없이 홈 화면에 아이콘을 만드는 방식이에요. 한 번 설치하면 앱처럼 바로 열리고, 로그인도 계속 유지돼요.</p>
+  ${isStandalone() ? '<p class="demo-note">지금 이미 설치된 앱으로 열려 있어요. 따로 할 일은 없어요.</p>' : ''}
+  ${wx || kakao ? `<p class="demo-note">지금 ${wx ? '위챗' : '카카오톡'} 안에서 열려 있어요. 여기서는 설치가 안 돼요. 오른쪽 위 ··· (또는 ⋮)를 누르고 <b>브라우저로 열기</b>(在浏览器打开)를 먼저 눌러 주세요.</p>` : ''}
+  ${installPrompt ? `<button class="btn wide" data-a="install" style="margin:4px 0 16px">지금 바로 설치</button>` : ''}
+  ${mine ? `<p class="sect">내 휴대폰 (${esc(mine.name)})</p>${block(mine)}` : ''}
+  <p class="sect">${mine ? '다른 기종' : '기종을 골라 보세요'}</p>
+  <div class="guides">${GUIDES.filter(g => g !== mine).map(g => `<details><summary>${esc(g.name)}</summary>${block(g)}</details>`).join('')}</div>
+  <p class="sub" style="margin-top:18px">어떤 기종이든 브라우저 메뉴에서 <b>홈 화면에 추가</b>, <b>바탕화면에 추가</b>, <b>添加到桌面</b> 중 하나를 찾으면 돼요.</p>`;
+}
+
 function viewMembers(){
   const admin = S.me.is_admin;
   const rows = [...S.profiles].sort((a,b) => (b.active - a.active) || a.name.localeCompare(b.name, 'ko')).map(p => {
@@ -844,8 +971,8 @@ document.addEventListener('click', async e => {
   const a = b.dataset.a, id = +b.dataset.id, sid = +b.dataset.s;
   switch (a) {
     case 'tick': return tick(sid, b.dataset.d);
-    case 'week': { const d = addDays(parseYmd(UI.date), +b.dataset.v); if (d > currentSunday()) return;
-      UI.date = ymd(d); if (!S.attLoaded.has(UI.date)) { S.loading = true; render(); try { await loadDate(UI.date); } catch (er) { toast(er.message); } S.loading = false; } return render(); }
+    case 'week': { const d = ymd(addDays(parseYmd(UI.date), +b.dataset.v)); if (d < ATT_START || d > attEnd()) return;
+      UI.date = d; if (!S.attLoaded.has(UI.date)) { S.loading = true; render(); try { await loadDate(UI.date); } catch (er) { toast(er.message); } S.loading = false; } return render(); }
     case 'week-now': UI.date = ymd(currentSunday()); return render();
     case 'att-dept': UI.attDept = b.dataset.v; ls.set('kk.dept', UI.attDept); return render();
     case 'pr-dept': UI.prDept = b.dataset.v; ls.set('kk.prdept', UI.prDept); return render();
@@ -868,7 +995,7 @@ document.addEventListener('click', async e => {
         return busy(async () => { await api.remove('comments', id); S.comments = S.comments.filter(x => x.id !== id); }); return;
     case 'auth-mode': UI.authMode = b.dataset.v; return renderLogin();
     case 'logout': if (!(await sheet({title:'로그아웃', message:'다시 들어올 때 아이디와 비밀번호가 필요해요.', ok:'로그아웃'}))) return; // fallthrough
-    case 'logout-now': api.logout(); S.ready = false; S.me = null; UI.authMode = 'login'; location.hash = '#/att'; return render();
+    case 'logout-now': api.logout(); S.ready = false; S.me = null; UI.authMode = 'login'; location.hash = '#/home'; return render();
     case 'm-rename': case 'm-admin': case 'm-active': {
       const p = S.profiles.find(x => x.id === b.dataset.id); if (!p) return;
       let patch = null;
@@ -898,7 +1025,7 @@ document.addEventListener('submit', async e => {
       if (su && pw !== f.elements.pw2.value) return err('비밀번호 확인이 서로 달라요.');
       try { su ? await api.signup(username, pw, name) : await api.login(username, pw); }
       catch (er) { return err(er.message); }
-      S.ready = false; S.error = ''; location.hash = '#/att'; render(); return;
+      S.ready = false; S.error = ''; location.hash = '#/home'; render(); return;
     }
     if (kind === 'kid-add') {
       const name = val('name'); if (!name) return; const cid = +f.dataset.c;
@@ -948,6 +1075,8 @@ if ('serviceWorker' in navigator && !window.KK_PREVIEW && location.protocol === 
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
+// 앱을 새로 열 때는 항상 홈(새싹 화면)부터
+if (location.hash && location.hash !== '#/home') history.replaceState(null, '', '#/home');
 render();
 })();
 </script>

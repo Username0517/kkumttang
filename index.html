@@ -323,6 +323,86 @@ label.btn.busy{opacity:.7;pointer-events:none}
 .week-chips span{padding:8px 14px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px}
 .week-chips em{font-style:normal;font-weight:600;color:var(--muted);font-size:12px;margin-left:4px}
 .tab span{white-space:nowrap}
+.hint-acts{display:flex;gap:14px;flex:none}
+.seg a{height:38px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.seg a[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(60,48,20,.08),0 0 0 1px var(--line)}
+/* 공지 읽음 */
+.notice-row.unread .ttl{color:var(--ink)}
+.new-dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
+.reads{margin:22px 0 4px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--paper)}
+.reads summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;flex-wrap:wrap}
+.reads summary::-webkit-details-marker{display:none}
+.reads-num{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.reads-num b{font-size:16px;color:var(--ink)}
+.reads-bar{flex:1;min-width:80px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.reads-bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.reads-more{font-size:12.5px;color:var(--green-ink);font-weight:700}
+.reads[open] .reads-more{display:none}
+.reads-body{padding:0 14px 12px}
+.reads-h{font-size:12.5px;font-weight:700;color:var(--muted);margin:8px 0 6px}
+.reads-body p{margin:0 0 4px;line-height:1.9}
+.chip.on{background:var(--green-soft);box-shadow:none;color:var(--green-ink)}
+.chip small{font-size:11px;color:var(--muted);margin-left:4px}
+/* 일정 */
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.cal-head h1{font-size:20px;margin:0;text-align:center}
+.cal-head .nav{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.cal-head .nav svg{width:18px;height:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:18px}
+.cal .wd{font-size:12px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0 6px}
+.cal .wd.sun,.cd.sun .n{color:var(--danger)}
+.cd{aspect-ratio:1/1.05;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7px;gap:4px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.cd.empty{background:none;box-shadow:none}
+.cd .n{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.cd .dots{display:flex;gap:3px;height:6px}
+.cd .dots i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.cd.today{box-shadow:inset 0 0 0 2px var(--green)}
+.cd.sel{background:var(--green);box-shadow:none}
+.cd.sel .n{color:#fff}.cd.sel .dots i{background:#fff}
+.cal-list-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.cal-list-head .link{margin-left:6px;color:var(--green-ink)}
+.ev{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.ev-date{flex:none;width:52px;border-radius:12px;background:var(--green-soft);color:var(--green-ink);display:flex;flex-direction:column;align-items:center;padding:6px 0;font-size:11.5px;font-weight:700;line-height:1.3}
+.ev-date b{font-size:20px;line-height:1.1}
+.ev-main{flex:1;min-width:0}
+.ev-main h3{font-size:16.5px;margin:0 0 3px;letter-spacing:-.02em}
+.ev-meta{font-size:13.5px;color:var(--ink-2);margin:0}
+.ev-memo{font-size:14px;color:var(--ink);margin:6px 0 0;white-space:pre-wrap;background:var(--sunk);padding:8px 10px;border-radius:10px}
+.ev-by{font-size:12.5px;color:var(--muted);margin:6px 0 0;display:flex;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.home-up{margin:6px 0 12px;padding:16px;border-radius:var(--r-l);background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.home-up-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.home-up-head h2{font-size:15px}
+.home-up-head .link{color:var(--green-ink)}
+.up-row{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.up-row:first-of-type{border-top:0}
+.up-d{flex:none;width:46px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.2}
+.up-d b{display:block;font-size:15px;color:var(--green-ink)}
+.up-t{font-size:15px;font-weight:600;display:flex;flex-direction:column}
+.up-t small{font-size:12.5px;font-weight:500;color:var(--muted)}
+/* 통계 */
+.stat-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 26px}
+.stat-hero div{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);border-radius:var(--r-m);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.stat-hero .big{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.stat-hero .big small{font-size:14px;font-weight:700;color:var(--ink-2);margin-left:1px}
+.stat-hero div:first-child .big{color:var(--green-ink)}
+.stat-hero .lbl{font-size:12px;color:var(--muted);line-height:1.35}
+.stat-h{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.vbars{display:flex;gap:10px;align-items:flex-end;height:170px;margin-bottom:28px;padding:0 2px;border-bottom:1px solid var(--line)}
+.vb{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;gap:4px;max-width:64px}
+.vb-n{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.vb-track{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
+.vb-track i{display:block;width:100%;background:var(--green);border-radius:4px 4px 0 0;min-height:2px}
+.vb:hover .vb-track i{background:var(--green-ink)}
+.vb-d{font-size:12px;color:var(--muted);padding-bottom:6px;font-variant-numeric:tabular-nums}
+.hbars{display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.hb{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px}
+.hb-name{font-size:14px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.hb-name small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.hb-track{height:10px;background:var(--line);border-radius:4px;overflow:hidden}
+.hb-track i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0}
+.hb-val{font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.perfect{line-height:2.1;margin:0}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:600px){main{padding-left:24px;padding-right:24px}.names{grid-template-columns:repeat(4,1fr)}}
@@ -462,7 +542,12 @@ function makeLiveApi(){
         all('notices?select=*&order=created_at.desc'),
         all('comments?select=*&order=created_at.asc'),
       ]);
-      return {profiles, classes, students, attendance, prayers, notices, comments};
+      // v1.5 표 (아직 SQL을 안 돌렸으면 빈 목록으로)
+      const [reads, events] = await Promise.all([
+        all('notice_reads?select=notice_id,user_id,read_at').catch(() => []),
+        all('events?select=*&order=date.asc').catch(() => []),
+      ]);
+      return {profiles, classes, students, attendance, prayers, notices, comments, reads, events};
     },
     loadAttendance: (from, to) => all(`attendance?select=student_id,date,status&date=gte.${from}&date=lte.${to}`),
     setAttendance(student_id, date, status){
@@ -470,6 +555,7 @@ function makeLiveApi(){
       return rest('attendance?on_conflict=student_id,date', {method:'POST', body:{student_id, date, status}, prefer:'resolution=merge-duplicates,return=minimal'});
     },
     insert: (t,row) => rest(t, {method:'POST', body:row, prefer:'return=representation'}).then(one),
+    markRead: (notice_id) => rest('notice_reads?on_conflict=notice_id,user_id', {method:'POST', body:{notice_id}, prefer:'resolution=ignore-duplicates,return=minimal'}),
     update: (t,id,patch) => rest(`${t}?id=eq.${id}`, {method:'PATCH', body:patch, prefer:'return=representation'}).then(one),
     remove: async (t,id) => { const r = await rest(`${t}?id=eq.${id}`, {method:'DELETE', prefer:'return=representation'}); one(r); },
     async uploadPhoto(path, blob){
@@ -500,7 +586,7 @@ function makeDemoApi(){
   const ago = h => new Date(Date.now() - h*3600e3).toISOString();
   const T = [['t1','eunhye','김은혜'],['t2','somang','이소망'],['t3','gippeum','박기쁨'],['t4','sarang','최사랑']];
   const db = {profiles:T.map(([id,username,name],i) => ({id, username, name, is_admin:false, active:true, created_at:ago(500-i*10)})),
-              classes:D.classes.map(x=>({...x})), students:D.students.map(x=>({...x})), attendance:[], prayers:[], notices:[], comments:[]};
+              classes:D.classes.map(x=>({...x})), students:D.students.map(x=>({...x})), attendance:[], prayers:[], notices:[], comments:[], reads:[], events:[]};
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
   allSundays().filter(d => d < ymd(currentSunday())).forEach(date => db.students.forEach(s => { const x = rnd(); if (x < .78) db.attendance.push({student_id:s.id, date, status:'present'}); else if (x < .9) db.attendance.push({student_id:s.id, date, status:'absent'}); }));
   const by = (i) => ({author_id:T[i][0], author:T[i][2]});
@@ -514,6 +600,11 @@ function makeDemoApi(){
   db.notices.push({id:1, title:'성탄 발표회 연습 일정', body:'12월 21일(주일) 예배 후 1시부터 본당에서 전체 리허설이 있습니다.\n반별 의상은 20일까지 교육관 창고에 가져다 주세요.\n\n간식은 예꿈땅 선생님들이 준비해 주시기로 했어요.', pinned:true, ...by(2), created_at:ago(26), updated_at:ago(26)});
   db.notices.push({id:2, title:'이번 주 교사 기도회', body:'토요일 저녁 8시, 교육관 2층입니다. 시간 되시는 선생님들 함께해요.', pinned:false, ...by(1), created_at:ago(70), updated_at:ago(70)});
   db.comments.push({id:2, target_type:'notice', target_id:1, body:'확인했습니다 🙏', ...by(0), created_at:ago(12)});
+  db.reads.push({notice_id:1, user_id:'t1', read_at:ago(20)}, {notice_id:1, user_id:'t2', read_at:ago(10)}, {notice_id:1, user_id:'t3', read_at:ago(25)}, {notice_id:2, user_id:'t2', read_at:ago(60)});
+  { const d0 = currentSunday(), dd = n => ymd(addDays(d0, n));
+    db.events.push({id:1, title:'성탄 발표회 전체 리허설', date:dd(7), end_date:null, time:'오후 1시', place:'본당', memo:'반별 의상 챙겨 오기', ...by(2), created_at:ago(30), updated_at:ago(30)});
+    db.events.push({id:2, title:'교사 기도회', date:dd(6), end_date:null, time:'저녁 8시', place:'교육관 2층', memo:'', ...by(1), created_at:ago(40), updated_at:ago(40)});
+    db.events.push({id:3, title:'겨울 성경학교', date:dd(25), end_date:dd(27), time:'', place:'교육관', memo:'2박 3일, 신청서는 공지 참고', ...by(0), created_at:ago(50), updated_at:ago(50)}); }
   const wait = v => new Promise(res => setTimeout(() => res(v), 120));
   const clone = o => JSON.parse(JSON.stringify(o));
   function enter(username, name){
@@ -533,7 +624,8 @@ function makeDemoApi(){
       return wait(null);
     },
     async insert(t, row){ const now = new Date().toISOString(); const x = {id:++seq, created_at:now, updated_at:now, ...row}; if (t !== 'students') Object.assign(x, {author_id:me.id, author:me.name}); db[t].push(x); return wait(clone(x)); },
-    async update(t, id, patch){ const x = db[t].find(r => r.id === id); Object.assign(x, patch); if (t === 'prayers' || t === 'notices') Object.assign(x, {edited_by:me.name, updated_at:new Date().toISOString()}); return wait(clone(x)); },
+    async update(t, id, patch){ const x = db[t].find(r => r.id === id); Object.assign(x, patch); if (t === 'prayers' || t === 'notices' || t === 'events') Object.assign(x, {edited_by:me.name, updated_at:new Date().toISOString()}); return wait(clone(x)); },
+    async markRead(notice_id){ if (!db.reads.some(r => r.notice_id === notice_id && r.user_id === me.id)) db.reads.push({notice_id, user_id:me.id, read_at:new Date().toISOString()}); },
     async uploadPhoto(path, blob){ photos[path] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); }); },
     async removePhoto(path){ delete photos[path]; },
     async signPhotos(paths){ const o = {}; paths.forEach(p => { if (photos[p]) o[p] = photos[p]; }); return o; },
@@ -546,7 +638,7 @@ const api = LIVE ? makeLiveApi() : makeDemoApi();
 /* ───────── 상태 ───────── */
 const S = {
   ready:false, loading:false, error:'',
-  me:null, profiles:[], classes:[], students:[], prayers:[], notices:[], comments:[],
+  me:null, profiles:[], classes:[], students:[], prayers:[], notices:[], comments:[], reads:[], events:[],
   att:new Map(), attLoaded:new Set(), pending:new Set(),
   photoUrl:{}, photoSignedAt:0,
 };
@@ -584,6 +676,7 @@ async function loadAll(){
     const d = await api.loadAll(ATT_START);
     S.profiles = d.profiles; S.me = d.profiles.find(p => p.id === api.uid()) || null;
     if (!S.me) throw new Error('계정 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+    S.reads = d.reads || []; S.events = d.events || [];
     S.classes = d.classes; S.students = d.students; S.prayers = d.prayers; S.notices = d.notices; S.comments = d.comments;
     S.att = new Map(); S.attLoaded = new Set(allSundays());
     d.attendance.forEach(a => S.att.set(akey(a.student_id, a.date), a.status));
@@ -614,7 +707,7 @@ function onSignedOut(){ S.ready = false; S.me = null; render(); }
 /* ───────── 화면 그리기 ───────── */
 function route(){
   const p = (location.hash.replace(/^#\/?/, '') || 'home').split('/');
-  return {tab: ['home','att','pr','nt','week','settings'].includes(p[0]) ? p[0] : 'home', p};
+  return {tab: ['home','att','pr','nt','cal','week','settings'].includes(p[0]) ? p[0] : 'home', p};
 }
 function safeRender(){
   const a = document.activeElement;
@@ -638,7 +731,8 @@ function render(){
   let body = '';
   const entering = key !== UI.lastRoute;
   if (r.tab === 'home') body = viewHome(entering);
-  else if (r.tab === 'att') body = r.p[1] === 'class' ? viewAttClass(+r.p[2]) : viewAtt();
+  else if (r.tab === 'att') body = r.p[1] === 'class' ? viewAttClass(+r.p[2]) : r.p[1] === 'stats' ? viewStats() : viewAtt();
+  else if (r.tab === 'cal') body = r.p[1] === 'new' ? viewEventEdit(null) : r.p[2] === 'edit' ? viewEventEdit(+r.p[1]) : viewCal();
   else if (r.tab === 'pr') body = r.p[1] === 'class' ? viewPrClass(+r.p[2]) : r.p[1] === 'kid' ? viewPrKid(+r.p[2]) : r.p[1] === 'photos' ? viewPhotos() : viewPr();
   else if (r.tab === 'week') body = viewWeek(entering);
   else if (r.tab === 'nt') body = r.p[1] === 'new' ? viewNtEdit(null) : r.p[2] === 'edit' ? viewNtEdit(+r.p[1]) : r.p[1] ? viewNtDetail(+r.p[1]) : viewNt();
@@ -655,7 +749,7 @@ function render(){
     </header>
     <main>${LIVE ? '' : `<p class="demo-note">미리보기 모드예요. 서버(config.js)를 연결하기 전까지는 새로고침하면 입력한 내용이 사라져요.</p>`}${body}</main>
     <nav class="tabs" aria-label="메뉴"><div class="tabs-in">
-      ${tabLink('home','홈',I.tabHome,r.tab)}${tabLink('att','출석',I.tabAtt,r.tab)}${tabLink('pr','기도제목',I.tabPr,r.tab)}${tabLink('nt','공지',I.tabNt,r.tab)}${tabLink('week','주중',I.tabWeek,r.tab)}
+      ${tabLink('home','홈',I.tabHome,r.tab)}${tabLink('att','출석',I.tabAtt,r.tab)}${tabLink('pr','기도제목',I.tabPr,r.tab)}${tabLink('nt','공지',I.tabNt,r.tab === 'cal' ? 'nt' : r.tab)}${tabLink('week','주중',I.tabWeek,r.tab)}
     </div></nav>`;
   // 입력 중이던 글 복원
   $app.querySelectorAll('[data-draft]').forEach(el => { const v = UI.drafts[el.dataset.draft]; if (v != null && !el.value) el.value = v; });
@@ -714,6 +808,7 @@ function viewHome(play){
     <p class="home-hi">${esc(myName())} 선생님, 반가워요.</p>
     <p class="home-week">이번 주일 ${korDate(cur)}, 출석 ${t.p}명</p>
   </section>
+  ${upcomingBlock()}
   ${isStandalone() ? '' : `<a class="install-card" href="#/settings/install">
     <div><b>휴대폰에 앱으로 설치하기</b><span>홈 화면에 아이콘을 만들면 앱처럼 바로 열려요.</span></div><span class="chev">${I.next}</span></a>`}`;
 }
@@ -744,7 +839,7 @@ function viewAtt(){
   <div class="seg" role="group" aria-label="부서">${segs}</div>
   <div class="tally"><span class="p">출석 <b>${t.p}</b></span><span>결석 <b>${t.a}</b></span></div>
   <div class="bar" aria-hidden="true"><i class="p" style="width:${w(t.p)}%"></i></div>
-  <div class="hint-row"><p class="hint">누르면 출석, 한 번 더 누르면 결석</p><button class="link" data-a="copy-summary">현황 복사</button></div>
+  <div class="hint-row"><p class="hint">누르면 출석, 한 번 더 누르면 결석</p><span class="hint-acts"><a class="link" href="#/att/stats">통계</a><button class="link" data-a="copy-summary">현황 복사</button></span></div>
   ${classes.map(c => classBlock(c, date)).join('') || '<p class="empty">반이 아직 없어요.</p>'}`;
 }
 function teachersLine(c){
@@ -966,23 +1061,25 @@ function viewWeek(play){
 const sortedNotices = () => [...S.notices].sort((a,b) => (b.pinned - a.pinned) || b.created_at.localeCompare(a.created_at));
 function viewNt(){
   const rows = sortedNotices().map(n => {
-    const cc = commentsOf('notice', n.id).length;
-    return `<a class="row notice-row" href="#/nt/${n.id}"><div class="main">
-      <div class="ttl">${n.pinned ? '<span class="pin">고정</span>' : ''}<span>${esc(n.title)}</span></div>
+    const cc = commentsOf('notice', n.id).length, unread = !readBy(n.id).has(S.me.id) && n.author_id !== S.me.id;
+    return `<a class="row notice-row ${unread ? 'unread' : ''}" href="#/nt/${n.id}"><div class="main">
+      <div class="ttl">${n.pinned ? '<span class="pin">고정</span>' : ''}<span>${esc(n.title)}</span>${unread ? '<span class="new-dot" aria-label="안 읽음"></span>' : ''}</div>
       ${n.body ? `<div class="snip">${esc(n.body)}</div>` : ''}
-      <div class="meta">${esc(n.author)} 쌤, ${when(n.created_at)}${cc ? `, 댓글 ${cc}` : ''}</div></div></a>`;
+      <div class="meta">${esc(n.author)} 쌤, ${when(n.created_at)}${cc ? `, 댓글 ${cc}` : ''}, 읽음 ${readBy(n.id).size}명</div></div></a>`;
   }).join('');
-  return `<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 16px"><h1>공지</h1><a class="btn small" href="#/nt/new">새 공지 쓰기</a></div>
+  return `${ntSeg('nt')}<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px"><h1>공지</h1><a class="btn small" href="#/nt/new">새 공지 쓰기</a></div>
   <div class="list">${rows || '<p class="empty">아직 공지가 없어요. 선생님들께 전할 내용을 올려 보세요.</p>'}</div>`;
 }
 function viewNtDetail(id){
   const n = S.notices.find(x => x.id === id); if (!n) return backBtn('#/nt','공지') + '<p class="empty">공지를 찾을 수 없어요.</p>';
+  markRead(n.id);
   return `${backBtn('#/nt','공지')}<article class="article">
     ${n.pinned ? '<span class="dept-dot" style="background:var(--green-soft);color:var(--green-ink)">고정된 공지</span>' : ''}
     <h1>${esc(n.title)}</h1>
     <div class="post-meta" style="margin-top:4px"><span><b>${esc(n.author)}</b>${when(n.created_at)}${n.edited_by ? `<span class="edited">(${esc(n.edited_by)} 수정)</span>` : ''}</span>
       ${mine(n) ? `<span class="acts"><a class="link" href="#/nt/${n.id}/edit">수정</a><button class="link danger" data-a="notice-del" data-id="${n.id}">삭제</button></span>` : ''}</div>
     <p class="post-body">${esc(n.body)}</p>
+    ${readBlock(n)}
     <p class="sect">댓글</p>${commentBlock('notice', n.id, commentsOf('notice', n.id))}
   </article>`;
 }
@@ -999,6 +1096,153 @@ function viewNtEdit(id){
   </form>`;
 }
 
+/* 공지 읽음 */
+const readBy = id => new Set(S.reads.filter(r => r.notice_id === id).map(r => r.user_id));
+const reading = new Set();
+function markRead(id, quiet){
+  if (readBy(id).has(S.me.id) || reading.has(id)) return;
+  reading.add(id);
+  S.reads.push({notice_id:id, user_id:S.me.id, read_at:new Date().toISOString()});
+  api.markRead(id).catch(() => { S.reads = S.reads.filter(r => !(r.notice_id === id && r.user_id === S.me.id)); }).finally(() => reading.delete(id));
+}
+function readBlock(n){
+  const members = S.profiles.filter(p => p.active), got = readBy(n.id);
+  const yes = members.filter(p => got.has(p.id)), no = members.filter(p => !got.has(p.id));
+  const pct = members.length ? Math.round(yes.length / members.length * 100) : 0;
+  return `<details class="reads">
+    <summary><span class="reads-num"><b>${yes.length}</b>/${members.length}명 읽음</span>
+      <span class="reads-bar" aria-hidden="true"><i style="width:${pct}%"></i></span><span class="reads-more">누가 읽었는지 보기</span></summary>
+    <div class="reads-body">
+      <p class="reads-h">읽음 ${yes.length}</p><p>${yes.map(p => `<span class="chip on">${esc(p.name)}</span>`).join(' ') || '<span class="sub">아직 없어요</span>'}</p>
+      <p class="reads-h">아직 안 읽음 ${no.length}</p><p>${no.map(p => `<span class="chip">${esc(p.name)}</span>`).join(' ') || '<span class="sub">모두 읽었어요</span>'}</p>
+    </div></details>`;
+}
+const ntSeg = cur => `<div class="seg" role="group" aria-label="공지와 일정"><a role="button" href="#/nt" aria-pressed="${cur==='nt'}">공지</a><a role="button" href="#/cal" aria-pressed="${cur==='cal'}">일정</a></div>`;
+
+/* 일정 */
+const evEnd = e => e.end_date && e.end_date > e.date ? e.end_date : e.date;
+const onDay = (e, d) => e.date <= d && d <= evEnd(e);
+const sortedEvents = () => [...S.events].sort((a, b) => a.date.localeCompare(b.date) || (a.time || '').localeCompare(b.time || ''));
+const WD = ['일','월','화','수','목','금','토'];
+function dayLabel(d){ const x = parseYmd(d); return `${x.getMonth()+1}월 ${x.getDate()}일 (${WD[x.getDay()]})`; }
+function rangeLabel(e){
+  if (evEnd(e) === e.date) return dayLabel(e.date);
+  const a = parseYmd(e.date), b = parseYmd(evEnd(e));
+  return `${a.getMonth()+1}월 ${a.getDate()}일 (${WD[a.getDay()]}) ~ ${a.getMonth() === b.getMonth() ? '' : (b.getMonth()+1) + '월 '}${b.getDate()}일 (${WD[b.getDay()]})`;
+}
+function eventCard(e){
+  const d = parseYmd(e.date);
+  return `<article class="ev">
+    <div class="ev-date"><span>${d.getMonth()+1}월</span><b>${d.getDate()}</b><span>${WD[d.getDay()]}</span></div>
+    <div class="ev-main">
+      <h3>${esc(e.title)}</h3>
+      <p class="ev-meta">${esc(rangeLabel(e))}${e.time ? `, ${esc(e.time)}` : ''}${e.place ? `<br>${esc(e.place)}` : ''}</p>
+      ${e.memo ? `<p class="ev-memo">${esc(e.memo)}</p>` : ''}
+      <p class="ev-by">${esc(e.author)} 쌤이 올림${mine(e) ? ` <a class="link" href="#/cal/${e.id}/edit">수정</a> <button class="link danger" data-a="event-del" data-id="${e.id}">삭제</button>` : ''}</p>
+    </div></article>`;
+}
+function upcomingBlock(){
+  const today = ymd(new Date()), list = sortedEvents().filter(e => evEnd(e) >= today).slice(0, 3);
+  return `<section class="home-up"><div class="home-up-head"><h2>다가오는 일정</h2><a class="link" href="#/cal">달력 보기</a></div>
+    ${list.length ? list.map(e => { const d = parseYmd(e.date); return `<a class="up-row" href="#/cal" data-a="cal-goto" data-v="${e.date}">
+      <span class="up-d"><b>${d.getMonth()+1}/${d.getDate()}</b>${WD[d.getDay()]}</span><span class="up-t">${esc(e.title)}${e.time || e.place ? `<small>${esc([e.time, e.place].filter(Boolean).join(', '))}</small>` : ''}</span></a>`; }).join('')
+      : '<p class="sub">아직 다가오는 일정이 없어요.</p>'}</section>`;
+}
+function viewCal(){
+  const today = ymd(new Date());
+  if (!UI.calMonth) UI.calMonth = today.slice(0, 7);
+  const [y, m] = UI.calMonth.split('-').map(Number), first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate();
+  const cells = [];
+  for (let i = 0; i < first.getDay(); i++) cells.push('<span class="cd empty"></span>');
+  for (let dn = 1; dn <= days; dn++) {
+    const d = `${y}-${pad(m)}-${pad(dn)}`, evs = S.events.filter(e => onDay(e, d)), wd = (first.getDay() + dn - 1) % 7;
+    cells.push(`<button class="cd ${d === today ? 'today' : ''} ${d === UI.calDay ? 'sel' : ''} ${wd === 0 ? 'sun' : ''}" data-a="cal-day" data-v="${d}" aria-label="${dayLabel(d)} 일정 ${evs.length}개">
+      <span class="n">${dn}</span><span class="dots">${evs.slice(0, 3).map(() => '<i></i>').join('')}</span></button>`);
+  }
+  const monthEvents = sortedEvents().filter(e => e.date.slice(0, 7) <= UI.calMonth && evEnd(e).slice(0, 7) >= UI.calMonth);
+  const shown = UI.calDay && UI.calDay.slice(0, 7) === UI.calMonth ? S.events.filter(e => onDay(e, UI.calDay)) : monthEvents;
+  const head = UI.calDay && UI.calDay.slice(0, 7) === UI.calMonth ? `${dayLabel(UI.calDay)} 일정 <button class="link" data-a="cal-day" data-v="">이달 전체 보기</button>` : `${m}월 일정 ${monthEvents.length}개`;
+  return `${ntSeg('cal')}
+  <div class="cal-head">
+    <button class="nav" data-a="cal-month" data-v="-1" aria-label="지난달">${I.back}</button>
+    <h1>${y}년 ${m}월</h1>
+    <button class="nav" data-a="cal-month" data-v="1" aria-label="다음달">${I.next}</button>
+  </div>
+  <div class="cal" role="grid">${WD.map((w, i) => `<span class="wd ${i === 0 ? 'sun' : ''}">${w}</span>`).join('')}${cells.join('')}</div>
+  <div class="cal-list-head"><p class="sect" style="margin:0">${head}</p><a class="btn small" href="#/cal/new">일정 추가</a></div>
+  ${shown.length ? shown.map(eventCard).join('') : `<p class="empty">${UI.calDay ? '이날은 일정이 없어요.' : '이달에는 아직 일정이 없어요.'}</p>`}`;
+}
+function viewEventEdit(id){
+  const e = id ? S.events.find(x => x.id === id) : null, k = id ? `ev-${id}` : 'ev-new';
+  const d0 = e?.date || UI.calDay || ymd(new Date());
+  return `${backBtn('#/cal','일정')}<h1 style="margin-bottom:16px">${id ? '일정 수정' : '일정 추가'}</h1>
+  <form data-form="event-save" data-id="${id || ''}">
+    <label class="field"><span>제목</span><input class="input" name="title" maxlength="60" required value="${esc(e?.title || '')}" data-draft="${k}-t" placeholder="예: 성탄 발표회 리허설"></label>
+    <div class="two">
+      <label class="field"><span>날짜</span><input class="input" type="date" name="date" required value="${esc(d0)}"></label>
+      <label class="field"><span>끝나는 날 (선택)</span><input class="input" type="date" name="end_date" value="${esc(e?.end_date || '')}"></label>
+    </div>
+    <div class="two">
+      <label class="field"><span>시간 (선택)</span><input class="input" name="time" maxlength="30" value="${esc(e?.time || '')}" placeholder="예: 오후 1시"></label>
+      <label class="field"><span>장소 (선택)</span><input class="input" name="place" maxlength="40" value="${esc(e?.place || '')}" placeholder="예: 교육관"></label>
+    </div>
+    <label class="field"><span>메모 (선택)</span><textarea class="textarea" name="memo" rows="3" maxlength="500" data-draft="${k}-m">${esc(e?.memo || '')}</textarea></label>
+    <button class="btn wide" type="submit">${id ? '수정 저장' : '일정 올리기'}</button>
+  </form>`;
+}
+
+/* 출석 통계 */
+function statSundays(month){
+  const cur = ymd(currentSunday()), [y, m] = month.split('-').map(Number), out = [];
+  for (let d = new Date(y, m - 1, 1); d.getMonth() === m - 1; d = addDays(d, 1))
+    if (d.getDay() === 0) { const s = ymd(d); if (s >= ATT_START && s <= cur) out.push(s); }
+  return out;
+}
+function viewStats(){
+  const curMonth = ymd(currentSunday()).slice(0, 7), minMonth = ATT_START.slice(0, 7);
+  if (!UI.statMonth) UI.statMonth = curMonth;
+  if (!UI.statDept) UI.statDept = '전체';
+  const month = UI.statMonth, [y, m] = month.split('-').map(Number), suns = statSundays(month);
+  const deptClasses = UI.statDept === '전체' ? S.classes.filter(c => !isStaff(c)) : S.classes.filter(c => c.dept === UI.statDept);
+  const people = deptClasses.flatMap(c => studentsOf(c.id).map(s => ({s, c})));
+  const isP = (sid, d) => S.att.get(akey(sid, d)) === 'present';
+  const perSun = suns.map(d => ({d, n: people.filter(x => isP(x.s.id, d)).length}));
+  const total = perSun.reduce((a, x) => a + x.n, 0), slots = people.length * suns.length;
+  const rate = slots ? Math.round(total / slots * 100) : 0, avg = suns.length ? (total / suns.length) : 0;
+  const maxN = Math.max(people.length, 1);
+  const classRows = deptClasses.map(c => { const ks = studentsOf(c.id), sl = ks.length * suns.length;
+      const pr = ks.reduce((a, k) => a + suns.filter(d => isP(k.id, d)).length, 0); return {c, r: sl ? pr / sl : 0, pr, sl}; })
+    .filter(x => x.sl).sort((a, b) => b.r - a.r);
+  const perfect = suns.length ? people.filter(x => suns.every(d => isP(x.s.id, d))) : [];
+  const segs = ['전체','예꿈땅','꿈땅','교사'].map(d => `<button data-a="stat-dept" data-v="${d}" aria-pressed="${UI.statDept===d}">${d === '교사' ? '선생님' : d}</button>`).join('');
+  return `${backBtn('#/att','출석')}
+  <div class="cal-head">
+    <button class="nav" data-a="stat-month" data-v="-1" ${month <= minMonth ? 'disabled' : ''} aria-label="지난달">${I.back}</button>
+    <h1>${y}년 ${m}월 출석 통계</h1>
+    <button class="nav" data-a="stat-month" data-v="1" ${month >= curMonth ? 'disabled' : ''} aria-label="다음달">${I.next}</button>
+  </div>
+  <div class="seg" role="group" aria-label="부서">${segs}</div>
+  ${!suns.length ? '<p class="empty">이달에는 아직 지난 주일이 없어요.</p>' : `
+  <section class="stat-hero">
+    <div><span class="big">${rate}<small>%</small></span><span class="lbl">평균 출석률</span></div>
+    <div><span class="big">${avg.toFixed(avg % 1 ? 1 : 0)}<small>명</small></span><span class="lbl">주일 평균 출석 (${people.length}명 중)</span></div>
+    <div><span class="big">${suns.length}<small>번</small></span><span class="lbl">이달 주일</span></div>
+  </section>
+
+  <h2 class="stat-h">주일별 출석</h2>
+  <div class="vbars" role="list">${perSun.map(x => `<div class="vb" role="listitem" title="${korDate(x.d)}: ${x.n}명 출석 (${people.length}명 중)" aria-label="${korDate(x.d)} ${x.n}명 출석">
+    <span class="vb-n">${x.n}</span><span class="vb-track"><i style="height:${(x.n / maxN * 100).toFixed(1)}%"></i></span><span class="vb-d">${shortDate(x.d)}</span></div>`).join('')}</div>
+
+  <h2 class="stat-h">${UI.statDept === '교사' ? '구분별' : '반별'} 출석률</h2>
+  <div class="hbars">${classRows.map(x => `<div class="hb" title="${esc(x.c.name)}: ${x.pr}/${x.sl}칸 출석">
+    <span class="hb-name">${esc(x.c.name)}${UI.statDept === '전체' ? `<small>${esc(x.c.dept)}</small>` : ''}</span>
+    <span class="hb-track"><i style="width:${(x.r * 100).toFixed(1)}%"></i></span><span class="hb-val">${Math.round(x.r * 100)}%</span></div>`).join('')}</div>
+
+  <h2 class="stat-h">이달의 개근 <span class="count-pill">${perfect.length}</span></h2>
+  ${perfect.length ? `<p class="perfect">${perfect.map(x => `<span class="chip on">${esc(x.s.name)}<small>${esc(x.c.name)}</small></span>`).join(' ')}</p>` : '<p class="sub">이달에는 아직 개근한 사람이 없어요.</p>'}
+  <p class="sub" style="margin-top:22px">지난 주일과 이번 주일만 셈해요. 숨긴 아이는 빠져요.</p>`}`;
+}
+
 /* 설정 */
 function viewSettings(){
   const me = S.me, active = S.profiles.filter(p => p.active).length;
@@ -1012,7 +1256,7 @@ function viewSettings(){
   <p class="sect">휴대폰에 앱처럼 설치하기</p>
   <div class="list"><a class="row" href="#/settings/install"><div class="main"><div class="ttl">설치 방법 보기</div><div class="meta">아이폰, 갤럭시, 중국폰, 맥북, 윈도우 PC 기종별 안내</div></div><span class="chev">${I.next}</span></a></div>
   <p class="sect">정보</p>
-  <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.4${LIVE ? '' : ' (미리보기)'}</p>
+  <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.5${LIVE ? '' : ' (미리보기)'}</p>
   </div>`;
 }
 /* 기종별 설치 안내 */
@@ -1190,6 +1434,13 @@ document.addEventListener('click', async e => {
       if (await sheet({title:'사진 삭제', message:`${s.name}의 사진을 지울까요?`, ok:'삭제', danger:true}))
         return busy(async () => { const old = s.photo; Object.assign(s, await api.update('students', sid, {photo:null})); if (old) api.removePhoto(old); toast('사진을 지웠어요.'); });
       return; }
+    case 'stat-month': { const [yy, mm] = UI.statMonth.split('-').map(Number), d = new Date(yy, mm - 1 + +b.dataset.v, 1); UI.statMonth = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; return render(); }
+    case 'stat-dept': UI.statDept = b.dataset.v; return render();
+    case 'cal-month': { const [yy, mm] = (UI.calMonth || ymd(new Date()).slice(0,7)).split('-').map(Number), d = new Date(yy, mm - 1 + +b.dataset.v, 1); UI.calMonth = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; UI.calDay = ''; return render(); }
+    case 'cal-day': UI.calDay = UI.calDay === b.dataset.v ? '' : b.dataset.v; return render();
+    case 'cal-goto': UI.calMonth = b.dataset.v.slice(0, 7); UI.calDay = b.dataset.v; return;
+    case 'event-del': if (await sheet({title:'일정 삭제', message:'이 일정을 지울까요?', ok:'삭제', danger:true}))
+        return busy(async () => { await api.remove('events', id); S.events = S.events.filter(x => x.id !== id); toast('삭제했어요.'); }); return;
     case 'kid-show': { const s = S.students.find(x => x.id === sid); return busy(async () => { Object.assign(s, await api.update('students', sid, {active:true})); }); }
     case 'prayer-edit': { const p = S.prayers.find(x => x.id === id); const v = await sheet({title:'기도제목 수정', input:{value:p.body, multiline:true}, ok:'저장'});
       if (v && v !== p.body) return busy(async () => { Object.assign(p, await api.update('prayers', id, {body:v})); toast('수정했어요.'); }); return; }
@@ -1249,11 +1500,19 @@ document.addEventListener('submit', async e => {
       S.comments.push(await api.insert('comments', {target_type:f.dataset.t, target_id:+f.dataset.id, body}));
       clearDrafts(); f.reset();
     }
+    if (kind === 'event-save') {
+      const row = {title: val('title'), date: f.elements.date.value, end_date: f.elements.end_date.value || null, time: val('time'), place: val('place'), memo: val('memo')}, id = +f.dataset.id;
+      if (!row.title || !row.date) return;
+      if (row.end_date && row.end_date < row.date) { toast('끝나는 날이 시작 날짜보다 빨라요.'); return; }
+      if (id) { const e = S.events.find(x => x.id === id); Object.assign(e, await api.update('events', id, row)); toast('수정했어요.'); }
+      else { S.events.push(await api.insert('events', row)); toast('일정을 올렸어요.'); }
+      clearDrafts(); UI.calMonth = row.date.slice(0, 7); UI.calDay = row.date; location.hash = '#/cal';
+    }
     if (kind === 'notice-save') {
       const title = val('title'), body = val('body'), pinned = f.elements.pinned.checked, id = +f.dataset.id;
       if (!title) return;
       if (id) { const n = S.notices.find(x => x.id === id); Object.assign(n, await api.update('notices', id, {title, body, pinned})); clearDrafts(); location.hash = `#/nt/${id}`; toast('수정했어요.'); }
-      else { const n = await api.insert('notices', {title, body, pinned}); S.notices.unshift(n); clearDrafts(); location.hash = `#/nt/${n.id}`; toast('공지를 올렸어요.'); }
+      else { const n = await api.insert('notices', {title, body, pinned}); S.notices.unshift(n); markRead(n.id, true); clearDrafts(); location.hash = `#/nt/${n.id}`; toast('공지를 올렸어요.'); }
     }
   } catch (er) { toast(er.message); }
   finally { if (btn) btn.disabled = false; }

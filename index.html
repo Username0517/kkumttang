@@ -295,6 +295,10 @@ table.att tbody tr td{border-top:1px solid var(--line)}
 .pr-head .link{color:var(--green-ink)}
 label.btn{cursor:pointer}
 label.btn.busy{opacity:.7;pointer-events:none}
+.dropzone{display:none;border:2px dashed var(--line-2);border-radius:var(--r-l);padding:26px 12px;text-align:center;color:var(--muted);font-size:14px;margin-bottom:10px}
+@media (hover:hover) and (pointer:fine){.dropzone{display:block}}
+.dropzone.on{border-color:var(--green);background:var(--green-soft);color:var(--green-ink)}
+.warn{color:#9A6A12}
 .chip{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px;color:var(--ink-2);margin:0 2px 4px 0}
 /* 주중 404 */
 .week{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8vh 0 20px}
@@ -876,22 +880,36 @@ async function setPhoto(s, file){
   if (old && old !== path) api.removePhoto(old);
 }
 const normName = x => (x || '').normalize('NFC').replace(/\s+/g, '');
+// 파일 이름 → 아이 찾기: ① 이름이 똑같은 아이 ② 파일의 성을 뗀 이름(권동영 → 동영) ③ 앱 이름의 성을 뗀 이름
 function matchKid(filename){
   let n = filename.normalize('NFC').replace(/\.[^.]+$/, '').trim().replace(/\s*\(\d+\)$/, '').replace(/[\s_-]*\d+$/, '').trim();
   const kids = kidsAll();
-  let hits = kids.filter(k => normName(k.name) === normName(n));
-  if (!hits.length) for (const part of n.split(/[\s_\-.,]+/).filter(Boolean).reverse()) { hits = kids.filter(k => normName(k.name) === normName(part)); if (hits.length) break; }
-  return hits;
+  const tiers = name => {
+    const x = normName(name), noSur = x.length >= 3 ? [x.slice(1), x.length >= 4 ? x.slice(2) : null].filter(Boolean) : [];
+    const t1 = kids.filter(k => normName(k.name) === x);
+    if (t1.length) return {hits:t1, how:'exact'};
+    const t2 = kids.filter(k => noSur.includes(normName(k.name)));
+    if (t2.length) return {hits:t2, how:'given'};
+    const t3 = kids.filter(k => { const k2 = normName(k.name); return k2.length >= 3 && (k2.slice(1) === x || (k2.length >= 4 && k2.slice(2) === x)); });
+    return {hits:t3, how:'given'};
+  };
+  let r = tiers(n);
+  if (!r.hits.length) for (const part of n.split(/[\s_\-.,]+/).filter(Boolean).reverse()) { r = tiers(part); if (r.hits.length) break; }
+  return r;
 }
 async function bulkUpload(files){
   UI.bulk = {running:true, total:files.length, done:0, results:[]}; render();
   for (const f of files) {
-    const hits = matchKid(f.name);
+    const {hits} = matchKid(f.name);
     let r = {file:f.name, ok:false};
-    if (hits.length === 1) {
-      try { await setPhoto(hits[0], f); r = {file:f.name, ok:true, sid:hits[0].id}; }
-      catch (e) { r.msg = e.message; }
-    } else r.msg = hits.length ? `같은 이름의 아이가 ${hits.length}명이라 고를 수 없어요. 아이 페이지에서 직접 올려 주세요.` : '이 이름의 아이가 없어요. 파일 이름을 아이 이름으로 바꿔 주세요.';
+    if (hits.length) {
+      // 같은 이름이 여럿이면 아직 사진이 없는 아이부터 넣고, 확인하라고 표시
+      const target = hits.find(k => !k.photo) || hits[0];
+      try {
+        await setPhoto(target, f);
+        r = {file:f.name, ok:true, sid:target.id, warn: hits.length > 1 ? `이름이 같은 아이가 ${hits.length}명(${hits.map(k => `${classOf(k.id)?.name} ${k.name}`).join(', ')})이라 확인이 필요해요. 다르면 아이 페이지에서 바꿔 주세요.` : ''};
+      } catch (e) { r.msg = e.message; }
+    } else r.msg = '이 이름의 아이가 없어요. 파일 이름을 아이 이름으로 바꿔 주세요.';
     UI.bulk.results.push(r); UI.bulk.done++; render();
   }
   UI.bulk.running = false; render();
@@ -901,12 +919,13 @@ function viewPhotos(){
   const kids = kidsAll(), missing = kids.filter(k => !k.photo), b = UI.bulk;
   const where = sid => { const c = classOf(sid); return c ? c.name : ''; };
   return `${backBtn('#/pr','기도제목')}<h1>아이 사진 올리기</h1>
-  <p class="sub" style="margin-bottom:16px">파일 이름을 아이 이름으로 해 두면(예: <b>정온.jpg</b>) 알아서 맞는 아이 프로필에 들어가요. 여러 장을 한 번에 골라도 돼요. 이미 사진이 있는 아이는 새 사진으로 바뀌어요.</p>
+  <p class="sub" style="margin-bottom:16px">파일 이름을 아이 이름으로 해 두면(예: <b>권동영.jpg</b> 또는 <b>동영.jpg</b>) 알아서 맞는 아이 프로필에 들어가요. 성이 붙어 있어도, 빠져 있어도 찾아요. 여러 장을 한 번에 골라도 돼요. 이미 사진이 있는 아이는 새 사진으로 바뀌어요.</p>
+  <div class="dropzone" id="dropzone">사진 파일을 여기로 끌어다 놓아도 돼요</div>
   <label class="btn wide ${b && b.running ? 'busy' : ''}">${b && b.running ? `올리는 중… ${b.done}/${b.total}` : '사진 여러 장 고르기'}<input type="file" accept="image/*" multiple data-bulk="1" hidden ${b && b.running ? 'disabled' : ''}></label>
   <p class="sub" style="margin-top:10px">한 명씩 올리려면 기도제목 → 반 → 아이 페이지에서 <b>사진 올리기</b>를 누르세요. 사진은 가입한 선생님들만 볼 수 있어요.</p>
-  ${b && b.results.length ? `<p class="sect">결과 (성공 ${b.results.filter(x => x.ok).length}, 실패 ${b.results.filter(x => !x.ok).length})</p>
+  ${b && b.results.length ? `<p class="sect">결과 (성공 ${b.results.filter(x => x.ok).length}${b.results.some(x => x.warn) ? `, 확인 필요 ${b.results.filter(x => x.warn).length}` : ''}, 실패 ${b.results.filter(x => !x.ok).length})</p>
   <div class="list">${b.results.map(x => `<div class="row" style="cursor:default">${x.ok ? avatar(S.students.find(s => s.id === x.sid), 36) : '<span class="ava none bad" style="width:36px;height:36px">!</span>'}
-    <div class="main"><div class="ttl" style="font-size:15px">${esc(x.file)}</div><div class="meta" style="white-space:normal">${x.ok ? `${esc(S.students.find(s => s.id === x.sid).name)} (${esc(where(x.sid))})에 넣었어요` : esc(x.msg)}</div></div></div>`).join('')}</div>` : ''}
+    <div class="main"><div class="ttl" style="font-size:15px">${esc(x.file)}</div><div class="meta" style="white-space:normal">${x.ok ? `${esc(S.students.find(s => s.id === x.sid).name)} (${esc(where(x.sid))})에 넣었어요${x.warn ? `<br><span class="warn">${esc(x.warn)}</span>` : ''}` : esc(x.msg)}</div></div></div>`).join('')}</div>` : ''}
   <p class="sect">아직 사진이 없는 아이 (${missing.length}명)</p>
   <p class="sub" style="line-height:1.9">${missing.map(k => `<a href="#/pr/kid/${k.id}" class="chip">${esc(k.name)}</a>`).join(' ') || '모든 아이 사진이 들어가 있어요!'}</p>`;
 }
@@ -982,7 +1001,7 @@ function viewSettings(){
     <a class="row" href="#/settings/members"><div class="main"><div class="ttl">${me.is_admin ? '선생님 관리' : '선생님 목록'}</div><div class="meta">가입한 선생님 ${active}명</div></div><span class="chev">${I.next}</span></a>
   </div>
   <p class="sect">휴대폰에 앱처럼 설치하기</p>
-  <div class="list"><a class="row" href="#/settings/install"><div class="main"><div class="ttl">설치 방법 보기</div><div class="meta">아이폰, 삼성, 화웨이, 샤오미 등 기종별 안내</div></div><span class="chev">${I.next}</span></a></div>
+  <div class="list"><a class="row" href="#/settings/install"><div class="main"><div class="ttl">설치 방법 보기</div><div class="meta">아이폰, 갤럭시, 중국폰, 맥북, 윈도우 PC 기종별 안내</div></div><span class="chev">${I.next}</span></a></div>
   <p class="sect">정보</p>
   <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.3${LIVE ? '' : ' (미리보기)'}</p>
   </div>`;
@@ -994,6 +1013,15 @@ const GUIDES = [
     '화면 아래 가운데 <b>공유 버튼</b>(네모에서 화살표가 위로 나온 모양)을 눌러요. 안 보이면 화면을 살짝 위로 올려 보세요.',
     '목록을 아래로 내려 <b>홈 화면에 추가</b>를 누르고, 오른쪽 위 <b>추가</b>를 눌러요.',
     '홈 화면에 생긴 <b>꿈땅</b> 아이콘으로 들어가요. (iOS 16.4 이상은 Chrome에서도 공유 버튼으로 같은 방법이 돼요)']},
+  {id:'mac', name:'맥북, 아이맥 (Mac)', steps:[
+    '<b>Safari</b>로 앱 주소를 열어요. (macOS Sonoma 14 이상)',
+    '맨 위 메뉴 막대에서 <b>파일</b> → <b>Dock에 추가</b>를 누르고 <b>추가</b>를 눌러요.',
+    'Dock과 응용 프로그램 폴더에 <b>꿈땅</b> 앱이 생겨요. 처음 한 번 로그인하면 계속 유지돼요.',
+    '<b>Chrome</b>을 쓰신다면: 오른쪽 위 <b>⋮</b> → <b>전송, 저장, 공유</b> → <b>페이지를 앱으로 설치</b>(또는 주소창 오른쪽 설치 아이콘) → <b>설치</b>.']},
+  {id:'pc', name:'윈도우 PC', steps:[
+    '<b>Chrome</b> 또는 <b>Edge</b>로 앱 주소를 열어요.',
+    '주소창 오른쪽의 <b>설치 아이콘</b>(모니터에 화살표 모양)을 누르거나, <b>⋮ / …</b> 메뉴 → <b>앱 설치</b>(Edge는 앱 → 이 사이트를 앱으로 설치)를 눌러요.',
+    '바탕화면과 시작 메뉴에 <b>꿈땅</b> 앱이 생겨요.']},
   {id:'samsung', name:'삼성 갤럭시 (삼성 인터넷)', steps:[
     '<b>삼성 인터넷</b>으로 앱 주소를 열어요.',
     '오른쪽 아래 <b>≡ 메뉴</b>를 눌러요.',
@@ -1027,6 +1055,8 @@ function detectDevice(){
   if (/miuibrowser|xiaomi|redmi|\bmi \d/i.test(u)) return 'xiaomi';
   if (/oppo|heytap|vivo|oneplus|realme|coloros/i.test(u)) return 'oppo';
   if (/android/i.test(u)) return 'chrome';
+  if (/macintosh|mac os x/i.test(u)) return 'mac';
+  if (/windows/i.test(u)) return 'pc';
   return '';
 }
 function viewInstall(){
@@ -1034,11 +1064,11 @@ function viewInstall(){
   const block = g => `<ol class="guide">${g.steps.map(x => `<li>${x}</li>`).join('')}</ol>`;
   const mine = GUIDES.find(g => g.id === dev);
   return `${backBtn('#/settings','설정')}<h1>앱으로 설치하기</h1>
-  <p class="sub" style="margin-bottom:16px">앱스토어 없이 홈 화면에 아이콘을 만드는 방식이에요. 한 번 설치하면 앱처럼 바로 열리고, 로그인도 계속 유지돼요.</p>
+  <p class="sub" style="margin-bottom:16px">앱스토어 없이 홈 화면(컴퓨터는 Dock·바탕화면)에 아이콘을 만드는 방식이에요. 한 번 설치하면 앱처럼 바로 열리고, 로그인도 계속 유지돼요.</p>
   ${isStandalone() ? '<p class="demo-note">지금 이미 설치된 앱으로 열려 있어요. 따로 할 일은 없어요.</p>' : ''}
   ${wx || kakao ? `<p class="demo-note">지금 ${wx ? '위챗' : '카카오톡'} 안에서 열려 있어요. 여기서는 설치가 안 돼요. 오른쪽 위 ··· (또는 ⋮)를 누르고 <b>브라우저로 열기</b>(在浏览器打开)를 먼저 눌러 주세요.</p>` : ''}
   ${installPrompt ? `<button class="btn wide" data-a="install" style="margin:4px 0 16px">지금 바로 설치</button>` : ''}
-  ${mine ? `<p class="sect">내 휴대폰 (${esc(mine.name)})</p>${block(mine)}` : ''}
+  ${mine ? `<p class="sect">지금 쓰는 기기 (${esc(mine.name)})</p>${block(mine)}` : ''}
   <p class="sect">${mine ? '다른 기종' : '기종을 골라 보세요'}</p>
   <div class="guides">${GUIDES.filter(g => g !== mine).map(g => `<details><summary>${esc(g.name)}</summary>${block(g)}</details>`).join('')}</div>
   <p class="sub" style="margin-top:18px">어떤 기종이든 브라우저 메뉴에서 <b>홈 화면에 추가</b>, <b>바탕화면에 추가</b>, <b>添加到桌面</b> 중 하나를 찾으면 돼요.</p>`;
@@ -1229,6 +1259,18 @@ document.addEventListener('change', async e => {
     try { await setPhoto(s, f); toast('사진을 넣었어요.'); } catch (er) { toast(er.message); }
     render();
   } else if (t.dataset?.bulk && t.files?.length) { const fs = [...t.files]; t.value = ''; bulkUpload(fs); }
+});
+// 컴퓨터: 사진 페이지에 파일을 끌어다 놓으면 한꺼번에 올림
+['dragenter','dragover'].forEach(ev => document.addEventListener(ev, e => {
+  if (route().p[1] !== 'photos' || !e.dataTransfer?.types?.includes('Files')) return;
+  e.preventDefault(); document.getElementById('dropzone')?.classList.add('on');
+}));
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) document.getElementById('dropzone')?.classList.remove('on'); });
+document.addEventListener('drop', e => {
+  if (route().p[1] !== 'photos') return;
+  e.preventDefault(); document.getElementById('dropzone')?.classList.remove('on');
+  const fs = [...(e.dataTransfer?.files || [])].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name));
+  if (fs.length && !(UI.bulk && UI.bulk.running)) bulkUpload(fs);
 });
 document.addEventListener('input', e => { const k = e.target.dataset?.draft; if (k) UI.drafts[k] = e.target.value; });
 document.addEventListener('keydown', e => {   // 기도제목·공지 본문은 Ctrl/⌘+Enter 로도 올릴 수 있음

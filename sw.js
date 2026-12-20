@@ -1,7 +1,7 @@
 // 앱 화면을 휴대폰에 저장해 두어, 인터넷이 느려도 바로 열리게 함.
 // 출석·기도제목·공지 데이터는 저장하지 않고 항상 서버에서 새로 받아옴.
 // index.html 등을 고친 뒤에는 아래 VERSION 숫자를 하나 올려 주세요. (앱 화면은 인터넷이 되면 항상 최신으로 받아요)
-const VERSION = 'kk-v8';
+const VERSION = 'kk-v9';
 const SHELL = ['./', './index.html', './config.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

@@ -403,6 +403,30 @@ label.btn.busy{opacity:.7;pointer-events:none}
 .hb-track i{display:block;height:100%;background:var(--green);border-radius:0 4px 4px 0}
 .hb-val{font-size:14px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 .perfect{line-height:2.1;margin:0}
+.gsel{display:inline-flex;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line-2);overflow:hidden}
+.gsel button{font-size:12.5px;font-weight:700;padding:3px 9px;color:var(--muted)}
+.gsel button.on{background:var(--green);color:#fff}
+.left-tag{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.manage h2{display:flex;align-items:center;gap:8px}
+.manage-row{gap:10px}
+.manage-row .acts{gap:10px;align-items:center}
+.promo-card{background:var(--green-soft);box-shadow:none;margin:0 0 12px}
+.promo-card b{color:var(--green-ink)}
+.promo-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.promo-sum span{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);border-radius:12px;padding:10px 6px;text-align:center;font-size:12px;color:var(--ink-2)}
+.promo-sum b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.promo-sum .need{background:#F7E6E2;box-shadow:none}.promo-sum .need b{color:var(--danger)}
+.pwarn{font-size:13.5px;color:var(--danger);margin:0 0 12px}
+.promo-g{border-top:1px solid var(--line);padding:14px 0 6px}
+.promo-g h3{font-size:15.5px;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+.promo-g h3 span{font-size:13px;color:var(--green-ink);font-weight:700}
+.promo-r{display:grid;grid-template-columns:88px 1fr;align-items:center;gap:4px 10px;padding:5px 0}
+.promo-r .pn{font-weight:600;font-size:15px}
+.promo-r .pn small{margin-left:5px;font-size:11.5px;color:var(--muted);font-weight:600}
+.promo-r select{height:38px;padding:5px 10px;font-size:14.5px}
+.promo-r.need select{border-color:var(--danger);background:#FDF5F3}
+.pnote{grid-column:2;font-size:12px;color:#9A6A12}
+.promo-r.need .pnote{color:var(--danger)}
 .loading{display:grid;place-items:center;min-height:60vh;color:var(--muted);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:600px){main{padding-left:24px;padding-right:24px}.names{grid-template-columns:repeat(4,1fr)}}
@@ -547,7 +571,8 @@ function makeLiveApi(){
         all('notice_reads?select=notice_id,user_id,read_at').catch(() => []),
         all('events?select=*&order=date.asc').catch(() => []),
       ]);
-      return {profiles, classes, students, attendance, prayers, notices, comments, reads, events};
+      const settings = await all('app_settings?select=*').catch(() => []);
+      return {profiles, classes, students, attendance, prayers, notices, comments, reads, events, settings};
     },
     loadAttendance: (from, to) => all(`attendance?select=student_id,date,status&date=gte.${from}&date=lte.${to}`),
     setAttendance(student_id, date, status){
@@ -555,8 +580,10 @@ function makeLiveApi(){
       return rest('attendance?on_conflict=student_id,date', {method:'POST', body:{student_id, date, status}, prefer:'resolution=merge-duplicates,return=minimal'});
     },
     insert: (t,row) => rest(t, {method:'POST', body:row, prefer:'return=representation'}).then(one),
+    saveSetting: (key, value) => rest('app_settings?on_conflict=key', {method:'POST', body:{key, value, updated_by:myName(), updated_at:new Date().toISOString()}, prefer:'resolution=merge-duplicates,return=minimal'}),
     markRead: (notice_id) => rest('notice_reads?on_conflict=notice_id,user_id', {method:'POST', body:{notice_id}, prefer:'resolution=ignore-duplicates,return=minimal'}),
     update: (t,id,patch) => rest(`${t}?id=eq.${id}`, {method:'PATCH', body:patch, prefer:'return=representation'}).then(one),
+    updateMany: (t,ids,patch) => rest(`${t}?id=in.(${ids.join(',')})`, {method:'PATCH', body:patch, prefer:'return=representation'}),
     remove: async (t,id) => { const r = await rest(`${t}?id=eq.${id}`, {method:'DELETE', prefer:'return=representation'}); one(r); },
     async uploadPhoto(path, blob){
       if (session && session.expires_at - Date.now()/1000 < 120) await refresh();
@@ -586,7 +613,7 @@ function makeDemoApi(){
   const ago = h => new Date(Date.now() - h*3600e3).toISOString();
   const T = [['t1','eunhye','김은혜'],['t2','somang','이소망'],['t3','gippeum','박기쁨'],['t4','sarang','최사랑']];
   const db = {profiles:T.map(([id,username,name],i) => ({id, username, name, is_admin:false, active:true, created_at:ago(500-i*10)})),
-              classes:D.classes.map(x=>({...x})), students:D.students.map(x=>({...x})), attendance:[], prayers:[], notices:[], comments:[], reads:[], events:[]};
+              classes:D.classes.map(x=>({...x})), students:D.students.map(x=>({...x})), attendance:[], prayers:[], notices:[], comments:[], reads:[], events:[], settings:[]};
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
   allSundays().filter(d => d < ymd(currentSunday())).forEach(date => db.students.forEach(s => { const x = rnd(); if (x < .78) db.attendance.push({student_id:s.id, date, status:'present'}); else if (x < .9) db.attendance.push({student_id:s.id, date, status:'absent'}); }));
   const by = (i) => ({author_id:T[i][0], author:T[i][2]});
@@ -624,12 +651,14 @@ function makeDemoApi(){
       return wait(null);
     },
     async insert(t, row){ const now = new Date().toISOString(); const x = {id:++seq, created_at:now, updated_at:now, ...row}; if (t !== 'students') Object.assign(x, {author_id:me.id, author:me.name}); db[t].push(x); return wait(clone(x)); },
+    async updateMany(t, ids, patch){ ids.forEach(id => Object.assign(db[t].find(r => r.id === id), patch)); return wait(clone(db[t].filter(r => ids.includes(r.id)))); },
     async update(t, id, patch){ const x = db[t].find(r => r.id === id); Object.assign(x, patch); if (t === 'prayers' || t === 'notices' || t === 'events') Object.assign(x, {edited_by:me.name, updated_at:new Date().toISOString()}); return wait(clone(x)); },
+    async saveSetting(key, value){ db.settings = db.settings.filter(x => x.key !== key); db.settings.push({key, value}); },
     async markRead(notice_id){ if (!db.reads.some(r => r.notice_id === notice_id && r.user_id === me.id)) db.reads.push({notice_id, user_id:me.id, read_at:new Date().toISOString()}); },
     async uploadPhoto(path, blob){ photos[path] = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(blob); }); },
     async removePhoto(path){ delete photos[path]; },
     async signPhotos(paths){ const o = {}; paths.forEach(p => { if (photos[p]) o[p] = photos[p]; }); return o; },
-    async remove(t, id){ db[t] = db[t].filter(r => r.id !== id); if (t !== 'comments') db.comments = db.comments.filter(c => !(c.target_id === id && c.target_type === t.slice(0,-1))); return wait(null); },
+    async remove(t, id){ db[t] = db[t].filter(r => r.id !== id); if (t === 'students') { db.prayers = db.prayers.filter(p => p.student_id !== id); db.attendance = db.attendance.filter(a => a.student_id !== id); } if (t !== 'comments') db.comments = db.comments.filter(c => !(c.target_id === id && c.target_type === t.slice(0,-1))); return wait(null); },
   };
 }
 
@@ -638,7 +667,7 @@ const api = LIVE ? makeLiveApi() : makeDemoApi();
 /* ───────── 상태 ───────── */
 const S = {
   ready:false, loading:false, error:'',
-  me:null, profiles:[], classes:[], students:[], prayers:[], notices:[], comments:[], reads:[], events:[],
+  me:null, settings:[], profiles:[], classes:[], students:[], prayers:[], notices:[], comments:[], reads:[], events:[],
   att:new Map(), attLoaded:new Set(), pending:new Set(),
   photoUrl:{}, photoSignedAt:0,
 };
@@ -655,6 +684,7 @@ function avatar(s, size = 40){
              : `<span class="ava none" style="width:${size}px;height:${size}px;font-size:${Math.round(size*.3)}px" aria-hidden="true">${esc(s.name.length >= 3 ? s.name.slice(-2) : s.name)}</span>`;
 }
 const myName = () => S.me?.name || '';
+const isAdmin = () => !!S.me?.is_admin;
 const mine = x => !!S.me && (x.author_id === S.me.id || S.me.is_admin);   // 내 글이거나 관리자
 const UI = {
   date: ymd(currentSunday()),
@@ -676,7 +706,7 @@ async function loadAll(){
     const d = await api.loadAll(ATT_START);
     S.profiles = d.profiles; S.me = d.profiles.find(p => p.id === api.uid()) || null;
     if (!S.me) throw new Error('계정 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.');
-    S.reads = d.reads || []; S.events = d.events || [];
+    S.reads = d.reads || []; S.events = d.events || []; S.settings = d.settings || [];
     S.classes = d.classes; S.students = d.students; S.prayers = d.prayers; S.notices = d.notices; S.comments = d.comments;
     S.att = new Map(); S.attLoaded = new Set(allSundays());
     d.attendance.forEach(a => S.att.set(akey(a.student_id, a.date), a.status));
@@ -736,7 +766,7 @@ function render(){
   else if (r.tab === 'pr') body = r.p[1] === 'class' ? viewPrClass(+r.p[2]) : r.p[1] === 'kid' ? viewPrKid(+r.p[2]) : r.p[1] === 'photos' ? viewPhotos() : viewPr();
   else if (r.tab === 'week') body = viewWeek(entering);
   else if (r.tab === 'nt') body = r.p[1] === 'new' ? viewNtEdit(null) : r.p[2] === 'edit' ? viewNtEdit(+r.p[1]) : r.p[1] ? viewNtDetail(+r.p[1]) : viewNt();
-  else body = r.p[1] === 'members' ? viewMembers() : r.p[1] === 'install' ? viewInstall() : viewSettings();
+  else body = r.p[1] === 'members' ? viewMembers() : r.p[1] === 'promote' ? viewPromote() : r.p[1] === 'install' ? viewInstall() : viewSettings();
 
   const scrollY = window.scrollY;
   $app.innerHTML = `
@@ -799,6 +829,12 @@ const SPROUT_BIG = `<svg class="sp" viewBox="0 0 120 120" aria-hidden="true">
   </g>
 </svg>`;
 function isStandalone(){ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
+function promoBanner(){
+  const d = new Date(), y = promoYear(), done = promoDone(y);
+  const season = (d.getMonth() === 11 && d.getDate() >= 20) || d.getMonth() <= 1;
+  if (!isAdmin() || !season || (done && done.done_at && !done.undone_at)) return '';
+  return `<a class="install-card promo-card" href="#/settings/promote"><div><b>${y}년 새 학년 반 편성이 준비됐어요</b><span>아이들을 한 학년씩 올린 반을 자동으로 짜 두었어요. 확인하고 적용해 주세요.</span></div><span class="chev">${I.next}</span></a>`;
+}
 function viewHome(play){
   const cur = ymd(currentSunday()), t = tallyFor(S.classes.filter(c => !isStaff(c)), cur);
   return `<section class="home ${play ? 'play' : ''}">
@@ -808,6 +844,7 @@ function viewHome(play){
     <p class="home-hi">${esc(myName())} 선생님, 반가워요.</p>
     <p class="home-week">이번 주일 ${korDate(cur)}, 출석 ${t.p}명</p>
   </section>
+  ${promoBanner()}
   ${upcomingBlock()}
   ${isStandalone() ? '' : `<a class="install-card" href="#/settings/install">
     <div><b>휴대폰에 앱으로 설치하기</b><span>홈 화면에 아이콘을 만들면 앱처럼 바로 열려요.</span></div><span class="chev">${I.next}</span></a>`}`;
@@ -880,19 +917,135 @@ function viewAttClass(cid){
     <thead><tr><th class="who"></th>${weeks.map((d, i) => `<th class="${d===cur?'now':''} ${d > cur ? 'future' : ''}" ${d===cur?'id="col-now"':''}>${i === 0 || d.endsWith('-01-03') || (d.slice(5,7) === '01' && +d.slice(8) <= 7) ? `<span class="yr">${yearOf(d)}</span>` : ''}${shortDate(d)}</th>`).join('')}</tr></thead>
     <tbody>${rows || `<tr><td class="empty" colspan="${weeks.length+1}">아이가 없어요.</td></tr>`}</tbody>
   </table></div>
-  <section class="manage">
-    <h2>${noun} 관리</h2>
-    <p class="sub">${isStaff(c) ? '선생님을 추가하거나 이름을 고치고, 대학부·성인 / 고등학생 사이로 옮길 수 있어요.' : '새로 온 아이를 추가하거나 이름을 고치고, 다른 반으로 옮길 수 있어요.'} 숨긴 ${noun}의 지난 기록은 남아 있어요.</p>
+  ${manageBlock(c)}`;
+}
+
+/* 명단 관리 (관리자) */
+function manageBlock(c){
+  const cid = c.id, kids = studentsOf(cid), noun = isStaff(c) ? '선생님' : '아이';
+  const hidden = S.students.filter(s => s.class_id === cid && s.active === false);
+  if (!isAdmin()) return `<section class="manage"><h2>${noun} 명단</h2><p class="sub">${noun}를 추가하거나 빼야 하면 관리자에게 말씀해 주세요.</p></section>`;
+  return `<section class="manage">
+    <h2>${noun} 명단 관리 <span class="tag">관리자</span></h2>
+    <p class="sub">${isStaff(c) ? '선생님을 추가·삭제하거나 대학부·성인 / 고등학생 사이로 옮길 수 있어요.' : '아이를 추가·삭제하거나 다른 반으로 옮길 수 있어요. 남/여 같이 있는 반은 성별을 정해 두면 새 학년 반 편성이 자동으로 돼요.'}</p>
     <div style="margin-top:8px">${kids.map(s => `<div class="manage-row"><b>${esc(s.name)}</b><span class="acts">
-      <button class="link" data-a="kid-rename" data-s="${s.id}">이름 수정</button>
-      <button class="link" data-a="kid-move" data-s="${s.id}">${isStaff(c) ? '구분 옮기기' : '반 옮기기'}</button>
-      <button class="link danger" data-a="kid-hide" data-s="${s.id}">숨기기</button></span></div>`).join('')}</div>
+      ${isStaff(c) ? '' : `<span class="gsel" role="group" aria-label="${esc(s.name)} 성별">${['남','여'].map(g => `<button class="${s.gender === g ? 'on' : ''}" data-a="kid-gender" data-s="${s.id}" data-v="${g}">${g}</button>`).join('')}</span>`}
+      <button class="link" data-a="kid-rename" data-s="${s.id}">이름</button>
+      <button class="link" data-a="kid-move" data-s="${s.id}">옮기기</button>
+      <button class="link" data-a="kid-hide" data-s="${s.id}">숨기기</button>
+      <button class="link danger" data-a="kid-delete" data-s="${s.id}">삭제</button></span></div>`).join('') || `<p class="sub">아직 ${noun}가 없어요.</p>`}</div>
     <form class="add-row" data-form="kid-add" data-c="${cid}">
-      <input class="input" name="name" placeholder="${noun} 이름" maxlength="20" data-draft="kid-add-${cid}" required>
+      <input class="input" name="name" placeholder="새 ${noun} 이름" maxlength="20" data-draft="kid-add-${cid}" required>
       <button class="btn small" type="submit">추가</button>
     </form>
-    ${hidden.length ? `<p class="sect">숨긴 ${noun}</p>${hidden.map(s => `<div class="manage-row"><b style="color:var(--muted)">${esc(s.name)}</b><button class="link" data-a="kid-show" data-s="${s.id}">다시 보이기</button></div>`).join('')}` : ''}
+    ${hidden.length ? `<p class="sect">숨긴 ${noun} (지난 기록은 남아 있어요)</p>${hidden.map(s => `<div class="manage-row"><b style="color:var(--muted)">${esc(s.name)}${s.left ? `<small class="left-tag">${esc(s.left)}</small>` : ''}</b><span class="acts"><button class="link" data-a="kid-show" data-s="${s.id}">다시 보이기</button><button class="link danger" data-a="kid-delete" data-s="${s.id}">삭제</button></span></div>`).join('')}` : ''}
+    ${isStaff(c) ? '' : `<p class="sect">반 정보</p><div class="manage-row"><b>담임 ${esc(c.teacher || '미정')}${c.assistants ? `<small class="left-tag">보조 ${esc(c.assistants.split(',').join(', '))}</small>` : ''}</b><span class="acts"><button class="link" data-a="class-edit" data-id="${cid}">담임·보조 수정</button></span></div>`}
   </section>`;
+}
+
+/* 새 학년 반 편성 */
+const PROMO_OVERRIDES = { 2027: { move: {'정온': '6세'}, stay: ['아인', '하린'] } };   // 3~5세·6세는 관리자가 말한 대로
+const promoYear = () => { const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() + 1 : d.getFullYear(); };
+const promoDone = y => (S.settings.find(x => x.key === `promotion_${y}`) || {}).value;
+const classInfo = c => {
+  const n = c.name, age = n.match(/(\d+)\s*~?\s*(\d+)?\s*세/), grade = n.match(/(\d)\s*학년/);
+  const g = /남\s*\/\s*여|여\s*\/\s*남/.test(n) ? null : /여/.test(n) ? '여' : /남/.test(n) ? '남' : null;
+  return {age: age ? +(age[2] || age[1]) : null, ageRange: !!(age && age[2]), grade: grade ? +grade[1] : null, g};
+};
+function promoTarget(s, c, year){
+  const info = classInfo(c), kidClasses = S.classes.filter(x => !isStaff(x)), ov = PROMO_OVERRIDES[year] || {};
+  const g = s.gender || info.g;
+  const pick = list => {
+    if (!list.length) return {to:null, note:'갈 반이 없어요'};
+    const mixed = list.filter(x => !classInfo(x).g);
+    if (mixed.length) return {to:mixed[0].id, note: mixed.length > 1 ? '반이 여러 개라 확인 필요' : ''};
+    if (!g) return {to:null, note:'성별을 몰라서 골라 주세요'};
+    const same = list.filter(x => classInfo(x).g === g);
+    if (!same.length) return {to:null, note:'갈 반이 없어요'};
+    return {to:same[0].id, note: same.length > 1 ? `${same.map(x => x.name).join(' / ')} 중 확인 필요` : ''};
+  };
+  if (info.ageRange) {   // 3~5세: 관리자가 정한 아이만 이동
+    const dest = ov.move?.[s.name];
+    if (dest) return {...pick(kidClasses.filter(x => x.name.startsWith(dest))), why:'관리자 지정'};
+    return {to:'stay', note:''};
+  }
+  if (info.age && ov.stay?.includes(s.name)) return {to:'stay', note:'', why:'관리자 지정'};
+  if (info.age === 7) return pick(kidClasses.filter(x => classInfo(x).grade === 1));
+  if (info.age) return pick(kidClasses.filter(x => classInfo(x).age === info.age + 1 && !classInfo(x).ageRange));
+  if (info.grade === 6) return {to:'grad', note:''};
+  if (info.grade) return pick(kidClasses.filter(x => classInfo(x).grade === info.grade + 1));
+  return {to:'stay', note:'규칙이 없는 반이라 그대로'};
+}
+function buildPromo(year){
+  const rows = [];
+  S.classes.filter(c => !isStaff(c)).forEach(c => studentsOf(c.id).forEach(s => { const t = promoTarget(s, c, year); rows.push({sid:s.id, from:c.id, to:t.to, note:t.note, why:t.why || ''}); }));
+  return {year, rows};
+}
+function viewPromote(){
+  if (!isAdmin()) return backBtn('#/settings','설정') + '<p class="empty">관리자만 볼 수 있어요.</p>';
+  const year = promoYear(), done = promoDone(year);
+  if (done && done.done_at && !done.undone_at) {
+    return `${backBtn('#/settings','설정')}<h1>${year}년 새 학년 반 편성</h1>
+    <p class="demo-note">${when(done.done_at)}에 ${esc(done.by || '')} 쌤이 반 편성을 적용했어요. 아이 ${done.moves.length}명이 옮겨졌어요.</p>
+    <p class="sub" style="margin-bottom:16px">잘못 옮겨진 아이는 출석 → 반의 '기록 보기' → 명단 관리에서 하나씩 옮기면 돼요. 전체를 적용 전으로 되돌릴 수도 있어요.</p>
+    <button class="btn ghost wide" data-a="promo-undo">적용 전으로 전체 되돌리기</button>`;
+  }
+  if (!UI.promo || UI.promo.year !== year) UI.promo = buildPromo(year);
+  const rows = UI.promo.rows, need = rows.filter(r => r.to === null).length, moving = rows.filter(r => r.to !== 'stay' && r.to !== null && r.to !== 'grad').length, grad = rows.filter(r => r.to === 'grad').length;
+  const kidClasses = S.classes.filter(c => !isStaff(c));
+  const groups = kidClasses.map(c => {
+    const rs = rows.filter(r => r.from === c.id); if (!rs.length) return '';
+    const tos = [...new Set(rs.map(r => r.to))];
+    const head = tos.length === 1 ? (tos[0] === 'stay' ? '그대로' : tos[0] === 'grad' ? '졸업' : tos[0] === null ? '확인 필요' : `→ ${S.classes.find(x => x.id === tos[0])?.name}`) : '나뉘어서 이동';
+    return `<section class="promo-g"><h3>${esc(c.name)} <span>${esc(head)}</span></h3>
+      ${rs.map(r => { const s = S.students.find(x => x.id === r.sid);
+        return `<div class="promo-r ${r.to === null ? 'need' : ''}"><span class="pn">${esc(s.name)}${s.gender ? `<small>${s.gender}</small>` : ''}</span>
+        <select class="input" data-promo="${r.sid}" aria-label="${esc(s.name)} 새 반">
+          ${r.to === null ? '<option value="" selected>골라 주세요</option>' : ''}
+          <option value="stay" ${r.to === 'stay' ? 'selected' : ''}>그대로 (${esc(c.name)})</option>
+          ${kidClasses.filter(x => x.id !== c.id).map(x => `<option value="${x.id}" ${r.to === x.id ? 'selected' : ''}>${esc(x.dept)} ${esc(x.name)}</option>`).join('')}
+          <option value="grad" ${r.to === 'grad' ? 'selected' : ''}>졸업 (명단에서 숨기기)</option>
+        </select>${r.note || r.why ? `<span class="pnote">${esc(r.note || r.why)}</span>` : ''}</div>`; }).join('')}
+    </section>`; }).join('');
+  return `${backBtn('#/settings','설정')}<h1>${year}년 새 학년 반 편성</h1>
+  <p class="sub" style="margin-bottom:14px">한 살씩 올라간 반을 자동으로 짜 두었어요. 확인하고 고칠 아이만 바꾼 뒤 맨 아래 <b>적용</b>을 누르세요. 지난 출석 기록과 기도제목은 아이를 따라가요.</p>
+  <div class="promo-sum"><span><b>${moving}</b>명 이동</span><span><b>${grad}</b>명 졸업</span><span><b>${rows.length - moving - grad - need}</b>명 그대로</span><span class="${need ? 'need' : ''}"><b>${need}</b>명 확인 필요</span></div>
+  ${need ? '<p class="pwarn">빨간 칸은 성별을 몰라 반을 못 정했어요. 직접 골라 주세요. (명단 관리에서 성별을 정해 두면 다음부터는 자동이에요)</p>' : ''}
+  ${groups}
+  <button class="btn wide" data-a="promo-apply" ${need ? 'disabled' : ''} style="margin-top:18px">${need ? `확인 필요 ${need}명을 먼저 골라 주세요` : `${year}년 반 편성 적용하기`}</button>
+  <p class="sub" style="margin-top:10px;text-align:center">적용한 뒤에도 '전체 되돌리기'로 원래대로 돌릴 수 있어요.</p>`;
+}
+// 같은 곳으로 가는 아이들을 묶어서 한 번에 바꿈 (느린 인터넷에서도 빠르게)
+async function patchGroups(groups){
+  for (const {ids, patch} of groups) {
+    if (!ids.length) continue;
+    const rows = await api.updateMany('students', ids, patch);
+    (rows || []).forEach(r => { const s = S.students.find(x => x.id === r.id); if (s) Object.assign(s, r); });
+  }
+}
+async function applyPromo(){
+  const year = UI.promo.year, moves = [], byTo = new Map();
+  for (const r of UI.promo.rows) {
+    if (r.to === 'stay' || r.to === null) continue;
+    const s = S.students.find(x => x.id === r.sid); if (!s) continue;
+    moves.push({id:s.id, from_class:s.class_id, active_before:s.active !== false, to:r.to});
+    if (!byTo.has(r.to)) byTo.set(r.to, []); byTo.get(r.to).push(s.id);
+  }
+  await patchGroups([...byTo].map(([to, ids]) => ({ids, patch: to === 'grad' ? {active:false} : {class_id:to}})));
+  const v = {done_at:new Date().toISOString(), by:myName(), moves};
+  await api.saveSetting(`promotion_${year}`, v);
+  S.settings = S.settings.filter(x => x.key !== `promotion_${year}`).concat({key:`promotion_${year}`, value:v});
+  return moves.length;
+}
+async function undoPromo(){
+  const year = promoYear(), done = promoDone(year); if (!done) return;
+  const by = new Map();
+  done.moves.forEach(m => { const k = m.from_class + '|' + m.active_before; if (!by.has(k)) by.set(k, []); by.get(k).push(m.id); });
+  await patchGroups([...by].map(([k, ids]) => { const [c, a] = k.split('|'); return {ids, patch:{class_id:+c, active:a === 'true'}}; }));
+  const v = {...done, undone_at:new Date().toISOString()};
+  await api.saveSetting(`promotion_${year}`, v);
+  S.settings = S.settings.filter(x => x.key !== `promotion_${year}`).concat({key:`promotion_${year}`, value:v});
+  UI.promo = null;
 }
 
 /* 기도제목 */
@@ -917,7 +1070,8 @@ function viewPrClass(cid){
       <span class="side"><span class="count-pill ${ps.length?'':'zero'}">${ps.length}</span></span><span class="chev">${I.next}</span></a>`;
   }).join('');
   return `${backBtn('#/pr','기도제목')}<span class="dept-dot ${deptCls(c.dept)}">${esc(c.dept)}</span><h1>${esc(c.name)}</h1>${teachersLine(c)}
-  <div class="list" style="margin-top:16px">${rows || '<p class="empty">아이가 없어요.</p>'}</div>`;
+  <div class="list" style="margin-top:16px">${rows || '<p class="empty">아이가 없어요.</p>'}</div>
+  ${isAdmin() ? manageBlock(c) : ''}`;
 }
 function viewPrKid(sid){
   const s = S.students.find(x => x.id === sid), c = s && classOf(sid);
@@ -930,7 +1084,7 @@ function viewPrKid(sid){
       <div class="photo-acts">
         <label class="link photo-btn">${s.photo ? '사진 바꾸기' : '사진 올리기'}<input type="file" accept="image/*" data-photo="${sid}" hidden></label>
         ${s.photo ? `<button class="link danger" data-a="photo-del" data-s="${sid}">사진 삭제</button>` : ''}
-        <button class="link" data-a="kid-rename" data-s="${sid}">이름 수정</button>
+        ${isAdmin() ? `<button class="link" data-a="kid-rename" data-s="${sid}">이름 수정</button><button class="link" data-a="kid-move" data-s="${sid}">반 옮기기</button><button class="link danger" data-a="kid-delete" data-s="${sid}">삭제</button>` : ''}
       </div></div>
   </div>
   <form class="compose" data-form="prayer-add" data-s="${sid}">
@@ -1252,11 +1406,12 @@ function viewSettings(){
     <div class="row"><div class="main"><div class="ttl">${esc(me.name)}${me.is_admin ? '<span class="tag">관리자</span>' : ''}</div><div class="meta">아이디 ${esc(me.username)}</div></div>
       ${LIVE ? '<button class="link" data-a="logout">로그아웃</button>' : ''}</div>
     <a class="row" href="#/settings/members"><div class="main"><div class="ttl">${me.is_admin ? '선생님 관리' : '선생님 목록'}</div><div class="meta">가입한 선생님 ${active}명</div></div><span class="chev">${I.next}</span></a>
+    ${me.is_admin ? `<a class="row" href="#/settings/promote"><div class="main"><div class="ttl">${promoYear()}년 새 학년 반 편성</div><div class="meta">${promoDone(promoYear())?.done_at && !promoDone(promoYear())?.undone_at ? '적용 완료' : '아이들을 한 학년씩 올려요'}</div></div><span class="chev">${I.next}</span></a>` : ''}
   </div>
   <p class="sect">휴대폰에 앱처럼 설치하기</p>
   <div class="list"><a class="row" href="#/settings/install"><div class="main"><div class="ttl">설치 방법 보기</div><div class="meta">아이폰, 갤럭시, 중국폰, 맥북, 윈도우 PC 기종별 안내</div></div><span class="chev">${I.next}</span></a></div>
   <p class="sect">정보</p>
-  <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.5${LIVE ? '' : ' (미리보기)'}</p>
+  <p class="sub">GRACE CHURCH 꿈땅 교사용 v1.6${LIVE ? '' : ' (미리보기)'}</p>
   </div>`;
 }
 /* 기종별 설치 안내 */
@@ -1441,6 +1596,22 @@ document.addEventListener('click', async e => {
     case 'cal-goto': UI.calMonth = b.dataset.v.slice(0, 7); UI.calDay = b.dataset.v; return;
     case 'event-del': if (await sheet({title:'일정 삭제', message:'이 일정을 지울까요?', ok:'삭제', danger:true}))
         return busy(async () => { await api.remove('events', id); S.events = S.events.filter(x => x.id !== id); toast('삭제했어요.'); }); return;
+    case 'kid-gender': { const s = S.students.find(x => x.id === sid), g = s.gender === b.dataset.v ? null : b.dataset.v;
+      return busy(async () => { Object.assign(s, await api.update('students', sid, {gender:g})); UI.promo = null; }); }
+    case 'kid-delete': { const s = S.students.find(x => x.id === sid), np = S.prayers.filter(p => p.student_id === sid).length;
+      if (!(await sheet({title:`${s.name} 완전히 삭제`, message:`출석 기록${np ? `과 기도제목 ${np}개` : ''}까지 모두 지워지고 되돌릴 수 없어요.\n그만둔 경우라면 '숨기기'를 쓰면 기록이 남아요.`, ok:'삭제', danger:true}))) return;
+      return busy(async () => { await api.remove('students', sid); S.students = S.students.filter(x => x.id !== sid); S.prayers = S.prayers.filter(p => p.student_id !== sid);
+        if (location.hash.startsWith('#/pr/kid/')) location.hash = '#/pr'; toast(`${s.name}을(를) 삭제했어요.`); }); }
+    case 'class-edit': { const c = S.classes.find(x => x.id === id);
+      const t = await sheet({title:`${c.name} 담임`, message:'담임 선생님 이름 (쌤은 빼고)', input:{value:c.teacher || ''}, ok:'다음'}); if (t === null) return;
+      const a2 = await sheet({title:`${c.name} 보조 선생님`, message:'여러 명이면 쉼표로 나눠 주세요. 없으면 비워 두세요.', input:{value:(c.assistants || '').split(',').join(', ')}, ok:'저장'}); if (a2 === null) return;
+      return busy(async () => { Object.assign(c, await api.update('classes', c.id, {teacher:t, assistants:a2.split(',').map(x => x.trim()).filter(Boolean).join(',')})); toast('반 정보를 바꿨어요.'); }); }
+    case 'promo-apply': {
+      const early = new Date() < new Date(UI.promo.year, 0, 1);
+      if (!(await sheet({title:`${UI.promo.year}년 반 편성 적용`, message:`아이들이 새 반으로 옮겨져요.${early ? `\n아직 ${UI.promo.year}년 전이에요. 지금 적용하면 이번 달 출석부도 새 반으로 보여요.` : ''}\n적용한 뒤에도 전체 되돌리기가 돼요.`, ok:'적용하기'}))) return;
+      toast('반을 옮기는 중이에요…'); return busy(async () => { const n = await applyPromo(); toast(`${n}명을 새 반으로 옮겼어요.`); }); }
+    case 'promo-undo': if (await sheet({title:'반 편성 되돌리기', message:'적용 전 반으로 모두 되돌려요. 그 뒤에 새로 추가하거나 옮긴 아이는 그대로예요.', ok:'되돌리기', danger:true}))
+        return busy(async () => { await undoPromo(); toast('적용 전으로 되돌렸어요.'); }); return;
     case 'kid-show': { const s = S.students.find(x => x.id === sid); return busy(async () => { Object.assign(s, await api.update('students', sid, {active:true})); }); }
     case 'prayer-edit': { const p = S.prayers.find(x => x.id === id); const v = await sheet({title:'기도제목 수정', input:{value:p.body, multiline:true}, ok:'저장'});
       if (v && v !== p.body) return busy(async () => { Object.assign(p, await api.update('prayers', id, {body:v})); toast('수정했어요.'); }); return; }
@@ -1487,7 +1658,8 @@ document.addEventListener('submit', async e => {
     if (kind === 'kid-add') {
       const name = val('name'); if (!name) return; const cid = +f.dataset.c;
       const sort = Math.max(0, ...S.students.filter(s => s.class_id === cid).map(s => s.sort || 0)) + 1;
-      S.students.push(await api.insert('students', {class_id:cid, name, sort, active:true}));
+      const cls = S.classes.find(x => x.id === cid), g0 = cls && !isStaff(cls) ? classInfo(cls).g : null;
+      S.students.push(await api.insert('students', {class_id:cid, name, sort, active:true, ...(g0 ? {gender:g0} : {})})); UI.promo = null;
       clearDrafts(); toast(`${name}을(를) 추가했어요.`);
     }
     if (kind === 'prayer-add') {
@@ -1526,6 +1698,9 @@ document.addEventListener('change', async e => {
     toast('사진을 올리는 중이에요…');
     try { await setPhoto(s, f); toast('사진을 넣었어요.'); } catch (er) { toast(er.message); }
     render();
+  } else if (t.dataset?.promo != null) {
+    const r = UI.promo?.rows.find(x => x.sid === +t.dataset.promo); if (!r) return;
+    r.to = t.value === 'stay' || t.value === 'grad' ? t.value : t.value ? +t.value : null; r.note = ''; r.why = '직접 고름'; render();
   } else if (t.dataset?.assign != null && t.value) {
     const x = UI.bulk?.results?.[+t.dataset.assign], k = S.students.find(s => s.id === +t.value);
     if (!x || !k || !x.fileObj) return;
